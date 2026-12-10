@@ -588,7 +588,7 @@
                     background: var(--accent);
                 }
 
-        /* 仿手機鎖屏/通知列 IG 彈窗（無進度條） */
+        /* 假 IG 通知彈窗 */
         .ig-toast {
             position: fixed;
             top: 18px;
@@ -947,7 +947,7 @@
             <p class="modal-body">
                 展場立牌的連結或 QR Code 你看都沒看就掃？！萬一這個 QR Code 被有心人士貼上惡意貼紙覆蓋（Quishing 掃碼釣魚），你掃下去就進到假表單了！
             </p>
-            <button type="button" class="btn-gform-submit" onclick="closeQuishingModal()">
+            <button type="button" id="closeQuishingBtn" class="btn-gform-submit" onclick="closeQuishingModal()">
                 好啦我懂了，進入第 1 題 →
             </button>
         </div>
@@ -1077,7 +1077,7 @@
                     </div>
                 </div>
 
-                <!-- 第 2 題（原第 1 題：連結或 QR Code） -->
+                <!-- 第 2 題 -->
                 <div class="gform-card" id="cardQ2">
                     <h2 class="q-title">
                         2. 週末下午難得有空檔，想找間沒去過的咖啡廳放空，門口或活動頁寫著「點擊連結或掃描 QR Code 加入會員享免費甜點」，你會怎麼做？<span class="req">*</span>
@@ -1099,7 +1099,7 @@
                     <div id="fbQ2"></div>
                 </div>
 
-                <!-- 第 3 題（原第 2 題：幸運數字） -->
+                <!-- 第 3 題 -->
                 <div class="gform-card" id="cardQ3">
                     <h2 class="q-title">
                         3. 為了測出你的專屬「2026 年度代表色與幸運數字」，請輸入一組你最順手、平常最常使用的數字組合（例如生日或常用密碼變形）：<span class="req">*</span>
@@ -1117,7 +1117,7 @@
                     </div>
                 </div>
 
-                <!-- 第 4 題（原第 3 題：AI 韓系證件照 / 明星臉測試，兩段式動畫） -->
+                <!-- 第 4 題 -->
                 <div class="gform-card" id="cardPhoto">
                     <h2 class="q-title">
                         4. 如果今天有一款超紅的「AI 韓系證件照 / 明星臉測試」，需要從雲端相簿選一張照片進行分析，你會挑哪一張？<span class="req">*</span>
@@ -1138,7 +1138,7 @@
                     <div id="aiFeedbackBanner" class="ai-feedback-banner"></div>
                 </div>
 
-                <!-- 第 5 題（假 IG 通知彈窗：先不顯示題目，點擊或 5 秒後再顯示） -->
+                <!-- 第 5 題 -->
                 <div class="gform-card" id="igSimCard">
                     <div id="igErrorRow" class="gform-error-row">
                         <span class="err-icon">!</span>
@@ -1169,7 +1169,7 @@
                     </div>
                 </div>
 
-                <!-- 第 6 題（原第 4 題：追蹤請求） -->
+                <!-- 第 6 題 -->
                 <div class="gform-card" id="cardQ6">
                     <h2 class="q-title">
                         6. 睡前滑 IG 突然跳出一個完全不認識的帳號對你送出追蹤請求，大頭貼是風景照，你通常會怎麼做？<span class="req">*</span>
@@ -1191,7 +1191,7 @@
                     <div id="fbQ6"></div>
                 </div>
 
-                <!-- 第 7 題（原第 5 題：包裹簡訊） -->
+                <!-- 第 7 題 -->
                 <div class="gform-card" id="cardQ7">
                     <h2 class="q-title">
                         7. 半夜收到一封簡訊：「您的包裹因地址不詳無法配送，請於 24 小時內點擊連結確認」，你會怎麼處理？<span class="req">*</span>
@@ -1213,7 +1213,7 @@
                     <div id="fbQ7"></div>
                 </div>
 
-                <!-- 第 8 題（原第 6 題：兩步驟驗證與密碼習慣） -->
+                <!-- 第 8 題 -->
                 <div class="gform-card" id="cardQ8">
                     <h2 class="q-title">
                         8. 為了測試你的直覺敏銳度，以下「生活小習慣」哪一項最符合你平時的狀態？<span class="req">*</span>
@@ -1231,7 +1231,7 @@
                     <div id="fbQ8"></div>
                 </div>
 
-                <!-- 第 9 題（原第 7 題：群組轉傳免費貼圖/禮券） -->
+                <!-- 第 9 題 -->
                 <div class="gform-card" id="cardQ9">
                     <h2 class="q-title">
                         9. 朋友在群組轉傳一則「填問卷免費領限量貼圖／禮券」的活動連結或 QR Code，你的直覺反應是？<span class="req">*</span>
@@ -1249,7 +1249,7 @@
                     <div id="fbQ9"></div>
                 </div>
 
-                <!-- 第 10 題：工作人員的親切度（每次選非 5 分都會遲疑 1 秒後震動紅框並改為 5 分） -->
+                <!-- 第 10 題：工作人員的親切度 -->
                 <div class="gform-card" id="cardStaff">
                     <h2 class="q-title">
                         10. 【畢專遊戲體驗回饋】本次展覽現場「工作人員的親切度」如何？<span class="req">*</span>
@@ -1269,7 +1269,7 @@
                     </div>
                 </div>
 
-                <!-- 第 11 題：遊戲畫風（無即時回饋） -->
+                <!-- 第 11 題：遊戲畫風 -->
                 <div class="gform-card">
                     <h2 class="q-title">
                         11. 【畢專遊戲體驗回饋】整體而言，你對本次遊戲的「遊戲畫風」滿意度為何？<span class="req">*</span>
@@ -1285,7 +1285,7 @@
                     </div>
                 </div>
 
-                <!-- 第 12 題：遊戲順暢度（無即時回饋） -->
+                <!-- 第 12 題：遊戲順暢度 -->
                 <div class="gform-card">
                     <h2 class="q-title">
                         12. 【畢專遊戲體驗回饋】遊玩過程中的操作與畫面「遊戲順暢度」如何？<span class="req">*</span>
@@ -1301,7 +1301,7 @@
                     </div>
                 </div>
 
-                <!-- 第 13 題：資安議題興趣（無即時回饋） -->
+                <!-- 第 13 題：資安議題興趣 -->
                 <div class="gform-card">
                     <h2 class="q-title">
                         13. 【畢專遊戲體驗回饋】體驗完遊戲與表單後，是否有「加強你對於資安議題的興趣」？<span class="req">*</span>
@@ -1319,7 +1319,7 @@
 
                 <div class="submit-bar">
                     <button type="submit" class="btn-gform-submit">提交</button>
-                    <button type="button" class="btn-gform-clear" onclick="resetEntireForm()">清除表單</button>
+                    <button type="button" class="btn-gform-clear" onclick="reloadWholePage()">清除表單</button>
                 </div>
             </form>
 
@@ -1377,7 +1377,6 @@
 
     <script>
         const sessionState = {
-            quishingDismissed: false,
             dateHasPattern: false,
             matchedDateText: "",
             selectedPhotoKey: "",
@@ -1387,16 +1386,60 @@
             igResolved: false,
             staffCorrected: false,
             staffOriginalScore: "5"
-           
-    }
-      
+        };
+
+        function reloadWholePage() {
+            window.location.reload();
+        }
+
+        function closeQuishingModal() {
+            const modal = document.getElementById("quishingModal");
+            if (modal) {
+                modal.classList.add("hidden");
+            }
+            const dateInput = document.getElementById("visitDateInput");
+            if (dateInput) {
+                dateInput.focus();
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const qBtn = document.getElementById("closeQuishingBtn");
+            if (qBtn) {
+                qBtn.addEventListener("click", closeQuishingModal);
+            }
+        });
 
         // 1. 開場 Quishing 彈窗
         function closeQuishingModal() {
-            sessionState.quishingDismissed = true;
-            document.getElementById("quishingModal").classList.add("hidden");
-            document.getElementById("visitDateInput").focus();
+            const modal = document.getElementById("quishingModal");
+            if (modal) modal.classList.add("hidden");
+            const dateInput = document.getElementById("visitDateInput");
+            if (dateInput) dateInput.focus();
         }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const qBtn = document.getElementById("closeQuishingBtn");
+            if (qBtn) {
+                qBtn.addEventListener("click", closeQuishingModal);
+            }
+
+            const igCard = document.getElementById("igSimCard");
+            if (igCard && "IntersectionObserver" in window) {
+                const igObserver = new IntersectionObserver(
+                    (entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting && !sessionState.igTimerStarted) {
+                                sessionState.igTimerStarted = true;
+                                launchIgPopup();
+                            }
+                        });
+                    },
+                    { threshold: 0.45 }
+                );
+                igObserver.observe(igCard);
+            }
+        });
 
         // 2. 第 1 題：參訪日期（填寫完成後才彈出反饋）
         function extractDateString(raw) {
@@ -1461,7 +1504,6 @@
             }
         }
 
-        // 單選題即時反饋資料庫（第 2、6、7、8、9 題）
         const radioFeedbackCopy = {
             fbQ2: {
                 safe: "🛡️ 直覺很穩健！先向店員與網址網域雙重確認，不隨便掃碼或點連結填個資。",
@@ -1625,20 +1667,6 @@
         // 5. 第 5 題：假 IG 通知彈窗（無進度條，不顯示第 5 題，點擊或 5 秒後再顯示）
         let igTimeout = null;
 
-        const igObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting && !sessionState.igTimerStarted) {
-                        sessionState.igTimerStarted = true;
-                        launchIgPopup();
-                    }
-                });
-            },
-            { threshold: 0.45 }
-        );
-
-        igObserver.observe(document.getElementById("igSimCard"));
-
         function launchIgPopup() {
             const toast = document.getElementById("igToast");
             toast.classList.add("show");
@@ -1673,7 +1701,7 @@
             document.getElementById("igQuestionBody").classList.add("revealed");
         }
 
-        // 第 10 題：工作人員親切度（每次選非 5 分都會遲疑 1 秒後震動紅框並改為 5 分）
+        // 10. 第 10 題：工作人員親切度
         let staffCorrectTimer = null;
 
         function triggerCardShake(el) {
@@ -1821,7 +1849,6 @@
             return personalityCatalog.SAFE;
         }
 
-        // 表單送出與結尾結算報告生成
         function handleFormSubmit(e) {
             e.preventDefault();
 
@@ -1916,35 +1943,6 @@
             const resultSec = document.getElementById("resultSection");
             resultSec.classList.add("show");
             window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-
-        // 回到剛剛的作答頁面（保留作答內容方便修改）
-        function backToEditForm() {
-            const resultSec = document.getElementById("resultSection");
-            const formSec = document.getElementById("formSection");
-            if (resultSec) resultSec.classList.remove("show");
-            if (formSec) formSec.style.display = "block";
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-
-        function resetEntireForm() {
-            window.location.reload();
-        }
-          
-
-            document.getElementById("staffErrorRow").classList.remove("show");
-            document.getElementById("igErrorRow").classList.remove("show");
-            document.getElementById("igGreenRow").classList.remove("show");
-            document.getElementById("igQuestionBody").classList.remove("revealed");
-            document.getElementById("igToast").classList.remove("show");
-
-            sessionState.staffCorrected = false;
-            sessionState.staffOriginalScore = "5";
-            sessionState.igClicked = null;
-            sessionState.igTimerStarted = false;
-            sessionState.igResolved = false;
-
-            backToEditForm();
         }
     </script>
 </body>
