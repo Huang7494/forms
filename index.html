@@ -1387,10 +1387,9 @@
             igResolved: false,
             staffCorrected: false,
             staffOriginalScore: "5"
-            function reloadWholePage() {
-                window.location.reload();
+           
     }
-        };
+      
 
         // 1. 開場 Quishing 彈窗
         function closeQuishingModal() {
@@ -1929,25 +1928,9 @@
         }
 
         function resetEntireForm() {
-            clearTimeout(staffCorrectTimer);
-            clearTimeout(igTimeout);
-            document.getElementById("surveyForm").reset();
-            clearSelectedPhoto();
-            evaluateDateInput();
-            document.getElementById("luckyGreenRow").classList.remove("show");
-
-            ["cardQ2", "cardQ6", "cardQ7", "cardQ8", "cardQ9", "cardStaff", "igSimCard"].forEach((id) => {
-                const el = document.getElementById(id);
-                if (el) el.classList.remove("card-success", "card-warn", "card-error", "shake-trigger");
-            });
-
-            ["fbQ2", "fbQ6", "fbQ7", "fbQ8", "fbQ9"].forEach((id) => {
-                const el = document.getElementById(id);
-                if (el) {
-                    el.className = "";
-                    el.innerHTML = "";
-                }
-            });
+            window.location.reload();
+        }
+          
 
             document.getElementById("staffErrorRow").classList.remove("show");
             document.getElementById("igErrorRow").classList.remove("show");
