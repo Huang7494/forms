@@ -1411,6 +1411,13 @@
     </div>
 
     <script>
+        let igObserver = null;
+        let igTimeout = null;
+        let pendingDrivePhotoKey = "";
+        let photoAnimTimer1 = null;
+        let photoAnimTimer2 = null;
+        let staffCorrectTimer = null;
+
         const sessionState = {
             dateHasPattern: false,
             matchedDateText: "",
@@ -1422,8 +1429,6 @@
             staffCorrected: false,
             staffOriginalScore: "5"
         };
-
-        let igObserver = null;
 
         function reloadWholePage() {
             window.location.reload();
@@ -1451,7 +1456,6 @@
             }
         }
 
-        // 1. 開場 Quishing 彈窗（關閉後才開始監聽第 5 題滾動）
         function closeQuishingModal() {
             const modal = document.getElementById("quishingModal");
             if (modal) modal.classList.add("hidden");
@@ -1461,7 +1465,7 @@
 
             startIgScrollWatcher();
         }
-        // 2. 第 1 題：參訪日期（填寫完成後才彈出反饋）
+
         function extractDateString(raw) {
             const text = raw.trim();
             if (!text) return null;
@@ -1572,7 +1576,6 @@
             }
         }
 
-        // 3. 第 3 題：幸運數字即時綠條回饋
         function evaluateLuckyInput() {
             const card = document.getElementById("cardQ3");
             const input = document.getElementById("luckyNumInput");
@@ -1605,27 +1608,6 @@
             }
         }
 
-        
-
-            // 判斷是否像真實生日或常用密碼：至少 4 碼英數、非純重複字元，且包含數字或大小寫混合
-            const isRepeating = /^(.)\1+$/.test(val);
-            const looksLikeSecret =
-                !isRepeating &&
-                val.length >= 4 &&
-                /^[A-Za-z0-9]+$/.test(val) &&
-                /\d/.test(val);
-
-            if (looksLikeSecret) {
-                card.classList.add("card-error");
-                input.classList.add("input-error");
-                errRow.classList.add("show");
-            } else {
-                card.classList.add("card-warn");
-                casualRow.classList.add("show");
-            }
-          
-
-        // 4. 第 4 題：AI 韓系證件照雲端相簿選圖 + 兩段式動畫
         const photoDatabase = {
             water: {
                 fileName: "IMG_20261209_水手服自拍.jpg",
@@ -1648,10 +1630,6 @@
                 riskDetail: "雖然挑了無正臉背影照，但仍授權了不知名網站讀取雲端相簿"
             }
         };
-
-        let pendingDrivePhotoKey = "";
-        let photoAnimTimer1 = null;
-        let photoAnimTimer2 = null;
 
         function openDriveModal() {
             pendingDrivePhotoKey = sessionState.selectedPhotoKey || "";
@@ -1726,9 +1704,6 @@
             banner.textContent = "";
         }
 
-        // 5. 第 5 題：假 IG 通知彈窗（無進度條，不顯示第 5 題，點擊或 5 秒後再顯示）
-        let igTimeout = null;
-
         function launchIgPopup() {
             const toast = document.getElementById("igToast");
             toast.classList.add("show");
@@ -1763,9 +1738,6 @@
             document.getElementById("igQuestionBody").classList.add("revealed");
         }
 
-        // 10. 第 10 題：工作人員親切度
-        let staffCorrectTimer = null;
-
         function triggerCardShake(el) {
             el.classList.remove("shake-trigger");
             void el.offsetWidth;
@@ -1798,7 +1770,6 @@
             }, 1000);
         }
 
-        // 8 種人格稱號資料庫
         const personalityCatalog = {
             OPEN: {
                 code: "OPEN",
@@ -1816,7 +1787,7 @@
                 badgeBg: "#ffd54f",
                 summary: "對新鮮事物與好玩測試充滿熱情，願意先嘗試再說！只要在按下「允許授權」或輸入日期前多停 3 秒，防禦力就能大幅升級。",
                 compatible: "SAFE 冷靜派數位防詐模範生",
-                compatibleDesc: "你負責發掘新鮮有趣的活動，對方負責幫你檢查網址與權限，互補程度滿分。",
+                compatibleDesc: "你能幫行動派擋掉釣魚陷阱，對方則能帶你體驗各種新鮮好玩的新功能，一動一靜剛剛好。",
                 clash: "LOCK 高度防備上鎖守衛",
                 clashDesc: "你覺得「玩一下測驗又沒差」，對方卻把每個外部表單都當成潛在資安演練現場。"
             },
