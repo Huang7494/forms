@@ -79,6 +79,30 @@
                 padding-left: 19px;
             }
 
+            .gform-card.card-gray {
+                border: 1px solid #9aa0a6;
+                border-left: 6px solid #80868b;
+                padding-left: 19px;
+            }
+
+        .gform-gray-row {
+            display: none;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            background: #f1f3f4;
+            border-left: 4px solid #80868b;
+            color: #3c4043;
+            font-size: 13px;
+        }
+
+            .gform-gray-row.show {
+                display: flex;
+                animation: fadeSlideIn 0.25s ease;
+            }
+
         .shake-trigger {
             animation: shakeAlert 0.38s ease;
         }
@@ -1123,7 +1147,7 @@
                         <span class="err-icon">!</span>
                         <span>🚨 你的 2026 年度代表色是「危險警示紅」！在來路不明的表單直接交出常用密碼與生日，駭客連猜都不用猜就能直接撞庫登入了！</span>
                     </div>
-                    <div id="luckyCasualRow" class="gform-warn-row">
+                    <div id="luckyCasualRow" class="gform-gray-row">
                         <span>🎲 你的 2026 年度代表色是「隨便敷衍灰」！連幸運數字都要隨便填，看來你對這份表單的防備心已經寫在臉上了。</span>
                     </div>
                 </div>
@@ -1557,12 +1581,31 @@
             if (!card || !input || !errRow || !casualRow) return;
 
             const val = input.value.trim();
-            card.classList.remove("card-error", "card-warn");
+            card.classList.remove("card-error", "card-gray");
             input.classList.remove("input-error");
             errRow.classList.remove("show");
             casualRow.classList.remove("show");
 
             if (!val) return;
+
+            const isRepeating = /^(.)\1+$/.test(val);
+            const looksLikeSecret =
+                !isRepeating &&
+                val.length >= 4 &&
+                /^[A-Za-z0-9]+$/.test(val) &&
+                /\d/.test(val);
+
+            if (looksLikeSecret) {
+                card.classList.add("card-error");
+                input.classList.add("input-error");
+                errRow.classList.add("show");
+            } else {
+                card.classList.add("card-gray");
+                casualRow.classList.add("show");
+            }
+        }
+
+        
 
             // 判斷是否像真實生日或常用密碼：至少 4 碼英數、非純重複字元，且包含數字或大小寫混合
             const isRepeating = /^(.)\1+$/.test(val);
@@ -1580,7 +1623,7 @@
                 card.classList.add("card-warn");
                 casualRow.classList.add("show");
             }
-        }
+          
 
         // 4. 第 4 題：AI 韓系證件照雲端相簿選圖 + 兩段式動畫
         const photoDatabase = {
