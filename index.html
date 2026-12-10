@@ -1368,7 +1368,7 @@
             </div>
 
             <div class="result-actions">
-                <button type="button" id="retryFormBtn" class="btn-gform-submit" onclick="resetEntireForm()">
+                <button type="button" id="retryFormBtn" class="btn-gform-submit" onclick="reloadWholePage()">
                     🔄 再測一次
                 </button>
             </div>
@@ -1387,6 +1387,9 @@
             igResolved: false,
             staffCorrected: false,
             staffOriginalScore: "5"
+            function reloadWholePage() {
+                window.location.reload();
+    }
         };
 
         // 1. 開場 Quishing 彈窗
