@@ -1394,11 +1394,11 @@
             staffOriginalScore: "5"
         };
 
+        let igObserver = null;
+
         function reloadWholePage() {
             window.location.reload();
         }
-
-        let igObserver = null;
 
         function startIgScrollWatcher() {
             if (igObserver || sessionState.igTimerStarted) return;
@@ -1416,52 +1416,22 @@
                             }
                         });
                     },
-                    { threshold: 0.55 }
+                    { threshold: 0.5 }
                 );
                 igObserver.observe(igCard);
             }
         }
 
-        document.addEventListener("DOMContentLoaded", () => {
-            const qBtn = document.getElementById("closeQuishingBtn");
-            if (qBtn) {
-                qBtn.addEventListener("click", closeQuishingModal);
-            }
-        });
-
-        // 1. 開場 Quishing 彈窗
+        // 1. 開場 Quishing 彈窗（關閉後才開始監聽第 5 題滾動）
         function closeQuishingModal() {
             const modal = document.getElementById("quishingModal");
             if (modal) modal.classList.add("hidden");
+
             const dateInput = document.getElementById("visitDateInput");
             if (dateInput) dateInput.focus();
+
             startIgScrollWatcher();
         }
-
-        document.addEventListener("DOMContentLoaded", () => {
-            const qBtn = document.getElementById("closeQuishingBtn");
-            if (qBtn) {
-                qBtn.addEventListener("click", closeQuishingModal);
-            }
-        });
-
-            const igCard = document.getElementById("igSimCard");
-            if (igCard && "IntersectionObserver" in window) {
-                const igObserver = new IntersectionObserver(
-                    (entries) => {
-                        entries.forEach((entry) => {
-                            if (entry.isIntersecting && !sessionState.igTimerStarted) {
-                                sessionState.igTimerStarted = true;
-                                launchIgPopup();
-                            }
-                        });
-                    },
-                    { threshold: 0.45 }
-                );
-                igObserver.observe(igCard);
-            }
-        
-
         // 2. 第 1 題：參訪日期（填寫完成後才彈出反饋）
         function extractDateString(raw) {
             const text = raw.trim();
@@ -1952,11 +1922,11 @@
             logContainer.innerHTML = logs
                 .map(
                     (item) => `
-                    <div class="log-item ${item.safe ? "log-safe" : "log-risk"}">
-                      <div class="log-item-head">${item.title}</div>
-                      <div>${item.desc}</div>
-                    </div>
-                  `
+                        <div class="log-item ${item.safe ? "log-safe" : "log-risk"}">
+                          <div class="log-item-head">${item.title}</div>
+                          <div>${item.desc}</div>
+                        </div>
+                      `
                 )
                 .join("");
 
