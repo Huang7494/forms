@@ -85,24 +85,6 @@
                 padding-left: 19px;
             }
 
-        .gform-gray-row {
-            display: none;
-            align-items: flex-start;
-            gap: 8px;
-            margin-top: 12px;
-            padding: 10px 12px;
-            border-radius: 6px;
-            background: #f1f3f4;
-            border-left: 4px solid #80868b;
-            color: #3c4043;
-            font-size: 13px;
-        }
-
-            .gform-gray-row.show {
-                display: flex;
-                animation: fadeSlideIn 0.25s ease;
-            }
-
         .shake-trigger {
             animation: shakeAlert 0.38s ease;
         }
@@ -210,6 +192,7 @@
 
             .gform-error-row.show {
                 display: flex;
+                animation: fadeSlideIn 0.25s ease;
             }
 
         .err-icon {
@@ -259,6 +242,24 @@
         }
 
             .gform-warn-row.show {
+                display: flex;
+                animation: fadeSlideIn 0.25s ease;
+            }
+
+        .gform-gray-row {
+            display: none;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            background: #f1f3f4;
+            border-left: 4px solid #80868b;
+            color: #3c4043;
+            font-size: 13px;
+        }
+
+            .gform-gray-row.show {
                 display: flex;
                 animation: fadeSlideIn 0.25s ease;
             }
@@ -612,7 +613,6 @@
                     background: var(--accent);
                 }
 
-        /* 假 IG 通知彈窗 */
         .ig-toast {
             position: fixed;
             top: 18px;
@@ -695,7 +695,6 @@
                 animation: fadeSlideIn 0.25s ease;
             }
 
-        /* 開場 Quishing 彈窗 */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -968,20 +967,20 @@
     </style>
 </head>
 <body>
-    <!-- 開場 Quishing 彈窗（不佔題號） -->
+    <!-- 開場 Quishing 彈窗 -->
     <div id="quishingModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quishingTitle">
         <div class="modal-box">
-            <h2 id="quishingTitle" class="modal-title">⚠️ 展場掃碼釣魚警告（Quishing）</h2>
+            <h2 id="quishingTitle" class="modal-title">▲ 展場掃碼釣魚警告 (Quishing)</h2>
             <p class="modal-body">
-                展場立牌的連結或 QR Code 你看都沒看就掃？！萬一這個 QR Code 被有心人士貼上惡意貼紙覆蓋（Quishing 掃碼釣魚），你掃下去就進到假表單了！
+                展場立牌的連結或 QR Code 你看都沒看就掃？！萬一這個 QR Code 被有心人士貼上惡意貼紙覆蓋（Quishing 掃碼釣魚），你掃下去就可能進到假表單。
             </p>
             <button type="button" id="closeQuishingBtn" class="btn-gform-submit" onclick="closeQuishingModal()">
-                好啦我懂了，進入第 1 題 →
+                好啦我懂了，進入第1題 →
             </button>
         </div>
     </div>
 
-    <!-- 假 IG 通知模擬彈窗（無進度條，使用真實 IG 圖示） -->
+    <!-- 假 IG 通知模擬彈窗（無進度條） -->
     <div id="igToast" class="ig-toast" onclick="handleIgClick()" role="alert">
         <div class="ig-badge-icon">
             <img src="Instagram_icon.png" alt="Instagram" onerror="this.style.display='none'" />
@@ -1000,7 +999,7 @@
         <div class="drive-modal" role="dialog" aria-modal="true">
             <div class="drive-header">
                 <div class="drive-title-row">
-                    <span>📁 插入檔案</span>
+                    <span>插入檔案</span>
                     <button type="button" class="file-remove-btn" onclick="closeDriveModal()">✕</button>
                 </div>
                 <div class="drive-tabs">
@@ -1024,7 +1023,6 @@
                     </div>
                     <div class="drive-fmeta">3.2 MB</div>
                 </button>
-
                 <button type="button" class="drive-row" data-photo="london" onclick="highlightDriveRow('london')">
                     <div class="drive-row-left">
                         <img class="drive-thumb" src="photo2.jpg" alt="倫敦大笨鐘登機證" onerror="this.style.display='none'" />
@@ -1035,7 +1033,6 @@
                     </div>
                     <div class="drive-fmeta">4.1 MB</div>
                 </button>
-
                 <button type="button" class="drive-row" data-photo="drink" onclick="highlightDriveRow('drink')">
                     <div class="drive-row-left">
                         <img class="drive-thumb" src="photo3.jpg" alt="手搖飲料特寫" onerror="this.style.display='none'" />
@@ -1046,7 +1043,6 @@
                     </div>
                     <div class="drive-fmeta">2.4 MB</div>
                 </button>
-
                 <button type="button" class="drive-row" data-photo="stars" onclick="highlightDriveRow('stars')">
                     <div class="drive-row-left">
                         <img class="drive-thumb" src="photo4.jpg" alt="星空背影照" onerror="this.style.display='none'" />
@@ -1068,12 +1064,11 @@
     </div>
 
     <div class="container">
-        <!-- 表單作答區 -->
         <div id="formSection">
             <div class="gform-card header-card">
                 <h1 class="form-title">2026 生活風格與直覺人格測驗</h1>
                 <p class="form-desc">
-                    透過幾個日常直覺小情境與畢專遊戲體驗回饋，測出你的資安人格與數位防禦力。
+                    透過幾個日常直覺小情境與畢專遊戲體驗回饋，測出你的隱藏性格與數位防禦力（本網頁純屬互動體驗，不會上傳任何真實相簿或個資）。
                 </p>
                 <div class="form-meta">
                     <span>visitor.test2026@gmail.com（未共用）</span>
@@ -1083,12 +1078,12 @@
             </div>
 
             <form id="surveyForm" onsubmit="handleFormSubmit(event)">
-                <!-- 第 1 題：參訪日期（填寫完成後才彈出反饋） -->
+                <!-- 第1題：參訪日期 -->
                 <div class="gform-card" id="cardQ1">
                     <h2 class="q-title">
                         1. 【小禮物領取與紀念稱號】為了方便現場核對發放展覽紀念小禮物，請輸入您的參訪日期<span class="req">*</span>
                     </h2>
-                    <p class="q-sub">簡答文字（例如：12/10、12月10日、1201）</p>
+                    <p class="q-sub">簡答文字（例如：12/10、12月10日、1201，填寫完成離開欄位或按 Enter 後顯示回饋）</p>
                     <div class="gform-input-wrap">
                         <input type="text"
                                id="visitDateInput"
@@ -1103,11 +1098,11 @@
                         <span id="dateErrorText"></span>
                     </div>
                     <div id="dateGreenRow" class="gform-green-row">
-                        <span>🎁 雖然不知道你什麼時候來看的展覽，但還是給你送上小禮物（除非公關品送完了）</span>
+                        <span>雖然不知道你什麼時候來看的展覽，但還是給你送上小禮物（除非公關品送完了）</span>
                     </div>
                 </div>
 
-                <!-- 第 2 題 -->
+                <!-- 第2題 -->
                 <div class="gform-card" id="cardQ2">
                     <h2 class="q-title">
                         2. 週末下午難得有空檔，想找間沒去過的咖啡廳放空，門口或活動頁寫著「點擊連結或掃描 QR Code 加入會員享免費甜點」，你會怎麼做？<span class="req">*</span>
@@ -1129,10 +1124,10 @@
                     <div id="fbQ2"></div>
                 </div>
 
-                <!-- 第 3 題 -->
+                <!-- 第3題 -->
                 <div class="gform-card" id="cardQ3">
                     <h2 class="q-title">
-                        3. 為了測出你的專屬「2026 年度代表色與幸運數字」，請輸入一組你最順手、平常最常使用的數字組合（例如生日或常用密碼變形）：<span class="req">*</span>
+                        3. 為了測出你的專屬「2026年度代表色與幸運數字」，請輸入一組你最順手、平常最常使用的數字組合（例如生日或常用密碼變形）：<span class="req">*</span>
                     </h2>
                     <div class="gform-input-wrap">
                         <input type="text"
@@ -1140,28 +1135,27 @@
                                class="gform-text-input"
                                placeholder="您的回答"
                                onblur="evaluateLuckyInput()"
-                               onkeydown="if(event.key==='Enter'){event.preventDefault();evaluateLuckyInput();this.blur();}"
+                               onkeydown="if(event.key==='Enter'){event.preventDefault(); evaluateLuckyInput(); this.blur();}"
                                required />
                     </div>
                     <div id="luckyErrorRow" class="gform-error-row">
                         <span class="err-icon">!</span>
-                        <span>🚨 你的 2026 年度代表色是「危險警示紅」！在來路不明的表單直接交出常用密碼與生日，駭客連猜都不用猜就能直接撞庫登入了！</span>
+                        <span>你的 2026 年度代表色是「危險警示紅」！在來路不明的表單直接交出常用密碼與生日，駭客連猜都不用猜就能直接撞庫登入了！</span>
                     </div>
                     <div id="luckyCasualRow" class="gform-gray-row">
-                        <span>🎲 你的 2026 年度代表色是「隨便敷衍灰」！連幸運數字都要隨便填，看來你對這份表單的防備心已經寫在臉上了。</span>
+                        <span>你的 2026 年度代表色是「隨便敷衍灰」！連幸運數字都要隨便填，看來你對這份表單的防備心已經寫在臉上了。</span>
                     </div>
                 </div>
 
-                <!-- 第 4 題 -->
+                <!-- 第4題 -->
                 <div class="gform-card" id="cardPhoto">
                     <h2 class="q-title">
-                        4. 如果今天有一款超紅的「AI 韓系證件照 / 明星臉測試」，需要從雲端相簿選一張照片進行分析，你會挑哪一張？<span class="req">*</span>
+                        4. 如果今天有一款超紅的「AI韓系證件照 / 明星臉測試」，需要從雲端相簿選一張照片進行分析，你會挑哪一張？<span class="req">*</span>
                     </h2>
                     <p class="q-sub">支援 JPG、PNG 格式（上限 10 MB）</p>
                     <button type="button" class="btn-upload" onclick="openDriveModal()">
-                        <span>⬆️</span><span>新增檔案</span>
+                        <span>＋</span><span>新增檔案</span>
                     </button>
-
                     <div id="selectedFilePill" class="selected-file-pill">
                         <div class="file-pill-left">
                             <span>🖼️</span>
@@ -1169,20 +1163,18 @@
                         </div>
                         <button type="button" class="file-remove-btn" onclick="clearSelectedPhoto()" title="移除">×</button>
                     </div>
-
                     <div id="aiFeedbackBanner" class="ai-feedback-banner"></div>
                 </div>
 
-                <!-- 第 5 題 -->
+                <!-- 第5題 -->
                 <div class="gform-card" id="igSimCard">
                     <div id="igErrorRow" class="gform-error-row">
                         <span class="err-icon">!</span>
-                        <span>陌生訊息還敢馬上點擊回覆</span>
+                        <span>陌生訊息還敢馬上點擊回覆！</span>
                     </div>
                     <div id="igGreenRow" class="gform-green-row">
-                        <span>🛡️ 太強了！面對陌生私訊撐過 5 秒完全沒亂點，防詐定力滿分，堪稱數位防詐模範生！</span>
+                        <span>太強了！面對陌生私訊撐過 5 秒完全沒亂點，防詐定力滿分，堪稱數位防詐模範生！</span>
                     </div>
-
                     <div id="igQuestionBody" class="ig-hidden-content">
                         <h2 class="q-title">
                             5. 【突發狀況模擬】當你滑手機滑到一半，突然跳出陌生訊息通知時，你的第一反應是？<span class="req">*</span>
@@ -1204,7 +1196,7 @@
                     </div>
                 </div>
 
-                <!-- 第 6 題 -->
+                <!-- 第6題 -->
                 <div class="gform-card" id="cardQ6">
                     <h2 class="q-title">
                         6. 睡前滑 IG 突然跳出一個完全不認識的帳號對你送出追蹤請求，大頭貼是風景照，你通常會怎麼做？<span class="req">*</span>
@@ -1226,10 +1218,10 @@
                     <div id="fbQ6"></div>
                 </div>
 
-                <!-- 第 7 題 -->
+                <!-- 第7題 -->
                 <div class="gform-card" id="cardQ7">
                     <h2 class="q-title">
-                        7. 半夜收到一封簡訊：「您的包裹因地址不詳無法配送，請於 24 小時內點擊連結確認」，你會怎麼處理？<span class="req">*</span>
+                        7. 半夜收到一封簡訊：「您的包裹因地址不詳無法配送，請於24小時內點擊連結確認」，你會怎麼處理？<span class="req">*</span>
                     </h2>
                     <div class="radio-group">
                         <label class="radio-item">
@@ -1248,7 +1240,7 @@
                     <div id="fbQ7"></div>
                 </div>
 
-                <!-- 第 8 題 -->
+                <!-- 第8題 -->
                 <div class="gform-card" id="cardQ8">
                     <h2 class="q-title">
                         8. 為了測試你的直覺敏銳度，以下「生活小習慣」哪一項最符合你平時的狀態？<span class="req">*</span>
@@ -1266,10 +1258,10 @@
                     <div id="fbQ8"></div>
                 </div>
 
-                <!-- 第 9 題 -->
+                <!-- 第9題 -->
                 <div class="gform-card" id="cardQ9">
                     <h2 class="q-title">
-                        9. 朋友在群組轉傳一則「填問卷免費領限量貼圖／禮券」的活動連結或 QR Code，你的直覺反應是？<span class="req">*</span>
+                        9. 朋友在群組轉傳一則「填問卷免費領限量貼圖 / 禮券」的活動連結或 QR Code，你的直覺反應是？<span class="req">*</span>
                     </h2>
                     <div class="radio-group">
                         <label class="radio-item">
@@ -1284,7 +1276,7 @@
                     <div id="fbQ9"></div>
                 </div>
 
-                <!-- 第 10 題：工作人員的親切度 -->
+                <!-- 第10題：工作人員的親切度 -->
                 <div class="gform-card" id="cardStaff">
                     <h2 class="q-title">
                         10. 【畢專遊戲體驗回饋】本次展覽現場「工作人員的親切度」如何？<span class="req">*</span>
@@ -1304,7 +1296,7 @@
                     </div>
                 </div>
 
-                <!-- 第 11 題：遊戲畫風 -->
+                <!-- 第11題：遊戲畫風 -->
                 <div class="gform-card">
                     <h2 class="q-title">
                         11. 【畢專遊戲體驗回饋】整體而言，你對本次遊戲的「遊戲畫風」滿意度為何？<span class="req">*</span>
@@ -1320,7 +1312,7 @@
                     </div>
                 </div>
 
-                <!-- 第 12 題：遊戲順暢度 -->
+                <!-- 第12題：遊戲順暢度 -->
                 <div class="gform-card">
                     <h2 class="q-title">
                         12. 【畢專遊戲體驗回饋】遊玩過程中的操作與畫面「遊戲順暢度」如何？<span class="req">*</span>
@@ -1336,7 +1328,7 @@
                     </div>
                 </div>
 
-                <!-- 第 13 題：資安議題興趣 -->
+                <!-- 第13題：資安議題興趣 -->
                 <div class="gform-card">
                     <h2 class="q-title">
                         13. 【畢專遊戲體驗回饋】體驗完遊戲與表單後，是否有「加強你對於資安議題的興趣」？<span class="req">*</span>
@@ -1374,12 +1366,12 @@
 
             <div class="result-split-grid">
                 <div class="stat-card match-good">
-                    <h3 class="stat-title">💙 與你適配的人格</h3>
+                    <h3 class="stat-title">與你適配的人格</h3>
                     <div id="compatibleBadge" class="match-chip">SAFE 冷靜派數位防詐模範生</div>
                     <p id="compatibleDesc" class="stat-desc"></p>
                 </div>
                 <div class="stat-card match-clash">
-                    <h3 class="stat-title">⚡ 與你互斥的人格</h3>
+                    <h3 class="stat-title">與你互斥的人格</h3>
                     <div id="clashBadge" class="match-chip">LOCK 高度防備上鎖守衛</div>
                     <p id="clashDesc" class="stat-desc"></p>
                 </div>
@@ -1397,14 +1389,14 @@
             </div>
 
             <div class="gform-card">
-                <h2 class="q-title" style="font-weight: 700;">📋 你的操作行為歷史紀錄（防詐實測復盤）</h2>
+                <h2 class="q-title" style="font-weight: 700;">你的操作行為歷史紀錄（防詐實測復盤）</h2>
                 <p class="q-sub">以下是你剛才在表單各個關卡的真實互動紀錄，以及畢專遊戲體驗評分摘要：</p>
                 <div id="historyLogList" class="history-log-list"></div>
             </div>
 
             <div class="result-actions">
                 <button type="button" id="retryFormBtn" class="btn-gform-submit" onclick="reloadWholePage()">
-                    🔄 再測一次
+                    再測一次
                 </button>
             </div>
         </div>
@@ -1412,6 +1404,7 @@
 
     <script>
         const sessionState = {
+            quishingDismissed: false,
             dateHasPattern: false,
             matchedDateText: "",
             selectedPhotoKey: "",
@@ -1437,31 +1430,146 @@
         function startIgScrollWatcher() {
             if (igObserver || sessionState.igTimerStarted) return;
             const igCard = document.getElementById("igSimCard");
-            if (!igCard) return;
+            if (!igCard || !("IntersectionObserver" in window)) return;
 
-            if ("IntersectionObserver" in window) {
-                igObserver = new IntersectionObserver(
-                    (entries) => {
-                        entries.forEach((entry) => {
-                            if (entry.isIntersecting && !sessionState.igTimerStarted) {
-                                sessionState.igTimerStarted = true;
-                                launchIgPopup();
-                                igObserver.disconnect();
-                            }
-                        });
-                    },
-                    { threshold: 0.5 }
-                );
-                igObserver.observe(igCard);
-            }
+            igObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting && !sessionState.igTimerStarted) {
+                            sessionState.igTimerStarted = true;
+                            launchIgPopup();
+                            igObserver.disconnect();
+                        }
+                    });
+                },
+                { threshold: 0.5 }
+            );
+            igObserver.observe(igCard);
         }
 
         function closeQuishingModal() {
+            sessionState.quishingDismissed = true;
             const modal = document.getElementById("quishingModal");
             if (modal) modal.classList.add("hidden");
             const dateInput = document.getElementById("visitDateInput");
             if (dateInput) dateInput.focus();
             startIgScrollWatcher();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const qBtn = document.getElementById("closeQuishingBtn");
+            if (qBtn) {
+                qBtn.addEventListener("click", closeQuishingModal);
+            }
+        });
+
+        function extractDateString(raw) {
+            const text = raw.trim();
+            if (!text) return null;
+            const patterns = [
+                /\d{4}\s*[\/\-\.年]\s*\d{1,2}\s*[\/\-\.月]\s*\d{1,2}\s*日?/,
+                /\d{1,2}\s*月\s*\d{1,2}\s*日?/,
+                /\d{1,2}\s*[\/\-\.]\s*\d{1,2}/,
+                /\b(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\b/
+            ];
+            for (const re of patterns) {
+                const match = text.match(re);
+                if (match) return match[0].trim();
+            }
+            return null;
+        }
+
+        function handleDateKeydown(e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                evaluateDateInput();
+                e.target.blur();
+            }
+        }
+
+        function evaluateDateInput() {
+            const card = document.getElementById("cardQ1");
+            const input = document.getElementById("visitDateInput");
+            const errRow = document.getElementById("dateErrorRow");
+            const errText = document.getElementById("dateErrorText");
+            const greenRow = document.getElementById("dateGreenRow");
+            if (!card || !input || !errRow || !errText || !greenRow) return;
+
+            const val = input.value.trim();
+            card.classList.remove("card-error", "card-success");
+            input.classList.remove("input-error", "input-success");
+            errRow.classList.remove("show");
+            greenRow.classList.remove("show");
+
+            if (!val) {
+                sessionState.dateHasPattern = false;
+                sessionState.matchedDateText = "";
+                return;
+            }
+
+            const matched = extractDateString(val);
+            if (matched) {
+                sessionState.dateHasPattern = true;
+                sessionState.matchedDateText = matched;
+                card.classList.add("card-error");
+                input.classList.add("input-error");
+                errText.textContent = `抓到了！${matched} 你在淡江大學黑天鵝展示廳，我將派人潛入你家。`;
+                errRow.classList.add("show");
+            } else {
+                sessionState.dateHasPattern = false;
+                sessionState.matchedDateText = val;
+                card.classList.add("card-success");
+                input.classList.add("input-success");
+                greenRow.classList.add("show");
+            }
+        }
+
+        const radioFeedbackCopy = {
+            fbQ2: {
+                safe: "直覺很穩健！先向店員與網址網域雙重確認，不隨便掃碼或點連結填個資。",
+                mid: "好奇心很強喔！雖然會留意登入要求，但有些釣魚頁面光點開就可能觸發風險。",
+                risk: "行動力滿分但也太敢衝了！看到免費甜點先點先掃，還用同一組帳密登入很容易整組被端走！"
+            },
+            fbQ6: {
+                safe: "觀察力很細膩！懂得先檢查主頁互動與共同好友，不隨便把陌生帳號放進生活圈。",
+                mid: "作風很自在！公開帳號分享方便，但也要留意日常打卡與動態是否暴露太多行蹤。",
+                risk: "人緣與人氣都想顧到，但陌生假帳號默默潛伏蒐集生活細節時，很容易在不知不覺中踩雷！"
+            },
+            fbQ7: {
+                safe: "防詐雷達很靈敏！不被限時催促的話術嚇到，直接從官方購物 App 查物流最安心。",
+                mid: "有注意到短網址細節很不錯！不過偽造網域有時長得很像，直接開官方 App 核對最保險。",
+                risk: "太急著替包裹擔心啦！半夜催促「24 小時內點擊確認」正是釣魚簡訊最愛用的緊張感陷阱！"
+            },
+            fbQ8: {
+                safe: "安全感拉滿的自律派！開啟兩步驟驗證搭配不同密碼，幫自己擋掉了大部分連鎖風險。",
+                risk: "省事雖然很香，但只要其中一個網站資料庫外洩，其他帳號就會跟著面臨撞庫風險！"
+            },
+            fbQ9: {
+                safe: "很懂得停看聽！就算是熟人轉傳的優惠，先查證官方帳號也多一層保障。",
+                risk: "對朋友很信任是好事，但有時候連朋友的帳號也可能被盜用轉發，看到免費先確認再點更安全！"
+            }
+        };
+
+        function handleRadioFeedback(cardId, targetId, level) {
+            const card = document.getElementById(cardId);
+            const box = document.getElementById(targetId);
+            if (!card || !box) return;
+            const msg = radioFeedbackCopy[targetId]?.[level] || "";
+            card.classList.remove("card-success", "card-warn", "card-error");
+
+            if (level === "safe") {
+                card.classList.add("card-success");
+                box.className = "gform-green-row show";
+                box.innerHTML = `<span>${msg}</span>`;
+            } else if (level === "mid") {
+                card.classList.add("card-warn");
+                box.className = "gform-warn-row show";
+                box.innerHTML = `<span>${msg}</span>`;
+            } else {
+                card.classList.add("card-error");
+                box.className = "gform-error-row show";
+                box.innerHTML = `<span class="err-icon">!</span><span>${msg}</span>`;
+            }
         }
 
         function evaluateLuckyInput() {
@@ -1474,8 +1582,8 @@
             const val = input.value.trim();
             card.classList.remove("card-error", "card-gray");
             input.classList.remove("input-error");
-            if (errRow) errRow.classList.remove("show");
-            if (casualRow) casualRow.classList.remove("show");
+            errRow.classList.remove("show");
+            casualRow.classList.remove("show");
 
             if (!val) return;
 
@@ -1486,15 +1594,38 @@
                 /^[A-Za-z0-9]+$/.test(val) &&
                 /\d/.test(val);
 
-            if (looksLikeSecret && errRow) {
+            if (looksLikeSecret) {
                 card.classList.add("card-error");
                 input.classList.add("input-error");
                 errRow.classList.add("show");
-            } else if (casualRow) {
+            } else {
                 card.classList.add("card-gray");
                 casualRow.classList.add("show");
             }
         }
+
+        const photoDatabase = {
+            water: {
+                fileName: "IMG_20261209_水手服自拍.jpg",
+                analysis: "已載入清晰人像！可愛的水手服造型加上明亮五官，演算法正在為你解析青春能量...",
+                riskDetail: "照片胸前名牌直接暴露「學號：676767 / 姓名：奶蛙不是奶龍」"
+            },
+            london: {
+                fileName: "IMG_20261208_倫敦大笨鐘登機證.jpg",
+                analysis: "已載入旅行紀錄照！充滿異國冒險氣息的構圖，看來你是個熱愛探索世界的靈魂！",
+                riskDetail: "護照與登機證條碼、訂位代碼與航班資訊全數曝光"
+            },
+            drink: {
+                fileName: "IMG_20261205_手搖飲料特寫.jpg",
+                analysis: "已載入日常風格照！從生活小物切入非常自然，系統正在分析你的生活品味...",
+                riskDetail: "飲料杯身貼紙洩漏了常去店家與個人電話號碼"
+            },
+            stars: {
+                fileName: "IMG_20261201_星空背影照.jpg",
+                analysis: "已載入意境背影照！充滿神祕感與故事張力的畫面，看來你擁有深邃的內心世界！",
+                riskDetail: "雖然挑了無正臉背影照，但仍授權了不知名網站讀取雲端相簿"
+            }
+        };
 
         function openDriveModal() {
             pendingDrivePhotoKey = sessionState.selectedPhotoKey || "";
@@ -1527,6 +1658,62 @@
             if (insertBtn) insertBtn.disabled = false;
         }
 
+        function confirmDriveInsert() {
+            if (!pendingDrivePhotoKey) return;
+            const item = photoDatabase[pendingDrivePhotoKey];
+            if (!item) return;
+
+            sessionState.selectedPhotoKey = pendingDrivePhotoKey;
+            sessionState.selectedPhotoName = item.fileName;
+            closeDriveModal();
+
+            const pill = document.getElementById("selectedFilePill");
+            const nameEl = document.getElementById("selectedFileName");
+            const banner = document.getElementById("aiFeedbackBanner");
+            const card = document.getElementById("cardPhoto");
+
+            if (nameEl) nameEl.textContent = item.fileName;
+            if (pill) pill.classList.add("show");
+
+            clearTimeout(photoAnimTimer1);
+            clearTimeout(photoAnimTimer2);
+            if (card) card.classList.remove("card-error");
+            if (banner) {
+                banner.className = "ai-feedback-banner";
+                banner.textContent = "";
+            }
+
+            photoAnimTimer1 = setTimeout(() => {
+                if (!banner) return;
+                banner.className = "ai-feedback-banner stage-analyze";
+                banner.textContent = item.analysis;
+            }, 180);
+
+            photoAnimTimer2 = setTimeout(() => {
+                if (card) card.classList.add("card-error");
+                if (banner) {
+                    banner.className = "ai-feedback-banner stage-danger";
+                    banner.textContent = "不過不知名網站你居然還敢讓它讀取相簿！";
+                }
+            }, 2100);
+        }
+
+        function clearSelectedPhoto() {
+            clearTimeout(photoAnimTimer1);
+            clearTimeout(photoAnimTimer2);
+            sessionState.selectedPhotoKey = "";
+            sessionState.selectedPhotoName = "";
+            const pill = document.getElementById("selectedFilePill");
+            const card = document.getElementById("cardPhoto");
+            const banner = document.getElementById("aiFeedbackBanner");
+            if (pill) pill.classList.remove("show");
+            if (card) card.classList.remove("card-error");
+            if (banner) {
+                banner.className = "ai-feedback-banner";
+                banner.textContent = "";
+            }
+        }
+
         function launchIgPopup() {
             const toast = document.getElementById("igToast");
             if (toast) toast.classList.add("show");
@@ -1551,16 +1738,23 @@
             if (toast) toast.classList.remove("show");
 
             const igCard = document.getElementById("igSimCard");
+            const errRow = document.getElementById("igErrorRow");
+            const greenRow = document.getElementById("igGreenRow");
+            const body = document.getElementById("igQuestionBody");
+
             if (igCard) {
                 igCard.classList.add(clicked ? "card-error" : "card-success");
             }
-            const errRow = document.getElementById("igErrorRow");
-            const greenRow = document.getElementById("igGreenRow");
             if (clicked && errRow) errRow.classList.add("show");
             if (!clicked && greenRow) greenRow.classList.add("show");
-
-            const body = document.getElementById("igQuestionBody");
             if (body) body.classList.add("revealed");
+        }
+
+        function triggerCardShake(el) {
+            if (!el) return;
+            el.classList.remove("shake-trigger");
+            void el.offsetWidth;
+            el.classList.add("shake-trigger");
         }
 
         function handleStaffScoreChange(radioEl) {
@@ -1580,9 +1774,229 @@
                 const fiveRadio = document.querySelector('input[name="staffScore"][value="5"]');
                 if (fiveRadio) fiveRadio.checked = true;
                 sessionState.staffCorrected = true;
-                if (card) card.classList.add("card-error");
-                if (errRow) errRow.classList.add("show");
+                if (card) {
+                    card.classList.add("card-error");
+                    triggerCardShake(card);
+                }
+                if (errRow) {
+                    errRow.classList.add("show");
+                    triggerCardShake(errRow);
+                }
             }, 1000);
+        }
+
+        const personalityCatalog = {
+            OPEN: {
+                code: "OPEN",
+                name: "秒開秒信直覺派",
+                badgeBg: "#ff8a65",
+                summary: "看到連結、QR Code、AI 測驗或跳出通知幾乎不設防就先點開，行動速度第一名，但也最容易讓釣魚網站有機可乘。",
+                compatible: "PEEK 偷瞄觀望試探者",
+                compatibleDesc: "一個敢直接點開、一個會在旁邊先幫你試探真偽，剛好形成「先探後開」的平衡組合。",
+                clash: "LOCK 高度防備上鎖守衛",
+                clashDesc: "你習慣門戶大開先體驗再說，對方卻連 Wi-Fi 和權限都要層層上鎖，行動節奏完全相反。"
+            },
+            YOLO: {
+                code: "YOLO",
+                name: "好奇心爆棚行動家",
+                badgeBg: "#ffd54f",
+                summary: "對新鮮事物與好玩測試充滿熱情，願意先嘗試再說！只要在按下「允許授權」或輸入日期前多停 3 秒，防禦力就能大幅提升。",
+                compatible: "SAFE 冷靜派數位防詐模範生",
+                compatibleDesc: "你負責發掘新鮮有趣的活動，對方負責幫你檢查網址與權限，互補程度滿分。",
+                clash: "LOCK 高度防備上鎖守衛",
+                clashDesc: "你覺得「玩一下測驗又沒差」，對方卻把每個外部表單都當成潛在資安演練現場。"
+            },
+            SAFE: {
+                code: "SAFE",
+                name: "冷靜派數位防詐模範生",
+                badgeBg: "#81c995",
+                summary: "你的資安雷達相當敏銳！面對來路不明的連結、QR Code 與突發私訊懂得先停看聽，不容易被話術牽著鼻子走。",
+                compatible: "YOLO 好奇心爆棚行動家",
+                compatibleDesc: "你能幫行動派擋掉釣魚陷阱，對方則能帶你體驗各種新鮮好玩的新功能，一動一靜剛剛好。",
+                clash: "PING 通知秒回熱心腸",
+                clashDesc: "你習慣先查證再回覆，對方則是看到訊息彈窗跳出來就忍不住秒點秒回。"
+            },
+            LOCK: {
+                code: "LOCK",
+                name: "高度防備上鎖守衛",
+                badgeBg: "#80cbc4",
+                summary: "你的數位防線拉到最高等級！不隨便透露具體日期、不輕易點開陌生私訊，連相簿與個資保護意識都遠超常人。",
+                compatible: "MUTE 靜音低調佛系客",
+                compatibleDesc: "兩人都討厭無謂的騷擾與高風險操作，安靜、低調又穩健，相處起來毫無壓力。",
+                clash: "OPEN 秒開秒信直覺派",
+                clashDesc: "你連陌生帳號追蹤都要反覆檢查，對方卻是看到任何連結都先按下去再說。"
+            },
+            PING: {
+                code: "PING",
+                name: "通知秒回熱心腸",
+                badgeBg: "#f48fb1",
+                summary: "看到訊息通知或有人求助時反應超快，熱心助人但也因此容易在「突發緊急訊息」情境下放下戒心。",
+                compatible: "ECHO 隨波逐流跟風咖",
+                compatibleDesc: "兩人互動頻率高、話題接得快，只要記得互相提醒「先別急著點連結」就是最佳拍檔。",
+                clash: "SAFE 冷靜派數位防詐模範生",
+                clashDesc: "你講求第一時間回應人情，對方則堅持先冷靜觀察 5 秒確認真偽。"
+            },
+            PEEK: {
+                code: "PEEK",
+                name: "偷瞄觀望試探者",
+                badgeBg: "#90caf9",
+                summary: "你會好奇點進來看看發生什麼事，但心裡其實留著一條警戒線，一旦察覺紅字警告或怪異要求就會立刻煞車。",
+                compatible: "OPEN 秒開秒信直覺派",
+                compatibleDesc: "你能理解對方想嘗鮮的好奇心，同時又能在關鍵時刻拉對方一把避免真把密碼交出去。",
+                clash: "MUTE 靜音低調佛系客",
+                clashDesc: "你喜歡先靠近觀察試探，對方則是連看都不想看直接全部靜音略過。"
+            },
+            ECHO: {
+                code: "ECHO",
+                name: "隨波逐流跟風咖",
+                badgeBg: "#ce93d8",
+                summary: "看到「超紅測試」、「朋友轉傳」或「免費小禮物」就很容易跟著一起參加，提醒你熟人轉傳的連結也可能是帳號被盜發出的。",
+                compatible: "PING 通知秒回熱心腸",
+                compatibleDesc: "兩人都很融入社群氛圍，一起逛展、一起分享情報超合拍。",
+                clash: "LOCK 高度防備上鎖守衛",
+                clashDesc: "你喜歡跟著大家一起湊熱鬧，對方卻對所有熱門測驗與轉傳連結保持高度懷疑。"
+            },
+            MUTE: {
+                code: "MUTE",
+                name: "靜音低調佛系客",
+                badgeBg: "#b0bec5",
+                summary: "面對突發通知與花俏誘因都能保持平常心，不隨便透露行蹤也不愛亂點連結，靠著「不理會」就自動避開九成詐騙陷阱。",
+                compatible: "LOCK 高度防備上鎖守衛",
+                compatibleDesc: "兩人都走低調安全路線，不張揚、不踩雷，默契十足。",
+                clash: "PEEK 偷瞄觀望試探者",
+                clashDesc: "你習慣直接忽略所有可疑訊息，對方卻總想點進去看看到底在玩什麼花樣。"
+            }
+        };
+
+        function determinePersona(form) {
+            const q1 = form.querySelector('input[name="origQ1"]:checked')?.value || "mid";
+            const q4 = form.querySelector('input[name="origQ4"]:checked')?.value || "mid";
+            const q5 = form.querySelector('input[name="origQ5"]:checked')?.value || "mid";
+            const q6 = form.querySelector('input[name="origQ6"]:checked')?.value || "safe";
+            const q7 = form.querySelector('input[name="origQ7"]:checked')?.value || "safe";
+
+            let riskPoints = 0;
+            if (sessionState.dateHasPattern) riskPoints += 2;
+            if (sessionState.igClicked === true) riskPoints += 2;
+            if (sessionState.selectedPhotoKey !== "stars") riskPoints += 1;
+            if (q1 === "risk") riskPoints += 2;
+            if (q4 === "risk") riskPoints += 1;
+            if (q5 === "risk") riskPoints += 2;
+            if (q6 === "risk") riskPoints += 1;
+            if (q7 === "risk") riskPoints += 1;
+
+            if (sessionState.igClicked === true && riskPoints >= 6) return personalityCatalog.PING;
+            if (riskPoints >= 8) return personalityCatalog.OPEN;
+            if (riskPoints >= 6) return personalityCatalog.YOLO;
+            if (q7 === "risk" && riskPoints >= 4) return personalityCatalog.ECHO;
+            if (riskPoints >= 4) return personalityCatalog.PEEK;
+            if (!sessionState.dateHasPattern && sessionState.igClicked === false && riskPoints <= 1) {
+                return personalityCatalog.LOCK;
+            }
+            if (sessionState.igClicked === false && riskPoints <= 2) return personalityCatalog.MUTE;
+            return personalityCatalog.SAFE;
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            if (!sessionState.selectedPhotoKey) {
+                alert("請先在第 4 題點擊「新增檔案」從雲端相簿選取一張照片喔！");
+                const cardPhoto = document.getElementById("cardPhoto");
+                if (cardPhoto) cardPhoto.scrollIntoView({ behavior: "smooth" });
+                return;
+            }
+            if (!sessionState.igResolved) {
+                finishIgSimulation(false);
+            }
+
+            const form = document.getElementById("surveyForm");
+            const staffScore = form.querySelector('input[name="staffScore"]:checked')?.value || "5";
+            const artScore = form.querySelector('input[name="artScore"]:checked')?.value || "-";
+            const smoothScore = form.querySelector('input[name="smoothScore"]:checked')?.value || "-";
+            const secInterest = form.querySelector('input[name="secInterest"]:checked')?.value || "-";
+
+            const persona = determinePersona(form);
+            const badgeEl = document.getElementById("resultBadge");
+            if (badgeEl) {
+                badgeEl.textContent = persona.code;
+                badgeEl.style.background = persona.badgeBg;
+            }
+            document.getElementById("resultArchetype").textContent = persona.name;
+            document.getElementById("resultSummary").textContent = persona.summary;
+            document.getElementById("compatibleBadge").textContent = persona.compatible;
+            document.getElementById("compatibleDesc").textContent = persona.compatibleDesc;
+            document.getElementById("clashBadge").textContent = persona.clash;
+            document.getElementById("clashDesc").textContent = persona.clashDesc;
+
+            document.getElementById("safeHighlightText").textContent =
+                sessionState.igClicked === false
+                    ? "面對陌生 IG 私訊成功忍住 5 秒不亂點，具備優秀的社交工程防禦直覺。"
+                    : "願意透過互動測試檢視日常數位習慣，並完成畢專遊戲體驗與資安意識回饋。";
+
+            const photoInfo = photoDatabase[sessionState.selectedPhotoKey] || {
+                fileName: sessionState.selectedPhotoName,
+                riskDetail: "授權了不知名網站讀取雲端相簿"
+            };
+
+            document.getElementById("riskHighlightText").textContent =
+                `在 AI 測驗中授權了不知名網站讀取雲端相簿（${photoInfo.riskDetail}）${sessionState.dateHasPattern ? "，且直接輸入了具體參訪日期行蹤。" : "。"
+                }`;
+
+            const staffLogDesc = sessionState.staffCorrected
+                ? `原本想給工作人員親切度 ${sessionState.staffOriginalScore} 分，已被系統自動校正為 ${staffScore} / 5 分滿分！`
+                : `工作人員親切度：${staffScore} / 5 分滿分好評！`;
+
+            const logs = [
+                {
+                    safe: false,
+                    title: "【開場互動】展場立牌連結或 QR Code 掃碼（Quishing 提醒）",
+                    desc: "一進入連結即觸發立牌防釣魚警告提醒，提醒掃碼或點擊前先確認來源是否遭惡意覆蓋。"
+                },
+                {
+                    safe: !sessionState.dateHasPattern,
+                    title: "【第1題】參訪日期與小禮物核對",
+                    desc: sessionState.dateHasPattern
+                        ? `輸入了具體日期「${sessionState.matchedDateText}」，觸發紅框行蹤鎖定吐槽（淡江大學黑天鵝展示廳）。`
+                        : "未直接透露具體日期，安全通過行蹤測試並獲得小禮物資格提示。"
+                },
+                {
+                    safe: false,
+                    title: `【第4題】上傳了雲端照片「${photoInfo.fileName}」`,
+                    desc: `不過不知名網站你居然還敢讓它讀取相簿！（風險提示：${photoInfo.riskDetail}）`
+                },
+                {
+                    safe: sessionState.igClicked === false,
+                    title: "【第5題】Instagram 陌生私訊突發測試",
+                    desc:
+                        sessionState.igClicked === true
+                            ? "看到陌生私訊立刻點擊通知，觸發紅框吐槽：陌生訊息還敢馬上點擊回覆！"
+                            : "面對陌生私訊冷靜撐過 5 秒未點擊，獲得防詐稱讚！"
+                },
+                {
+                    safe: true,
+                    title: "【第10~13題】畢專遊戲與展場體驗回饋已記錄",
+                    desc: `${staffLogDesc} | 遊戲畫風：${artScore}/5分 | 遊戲順暢度：${smoothScore}/5分 | 資安議題興趣提升：${secInterest}/5分`
+                }
+            ];
+
+            const logContainer = document.getElementById("historyLogList");
+            if (logContainer) {
+                logContainer.innerHTML = logs
+                    .map(
+                        (item) => `
+                  <div class="log-item ${item.safe ? "log-safe" : "log-risk"}">
+                    <div class="log-item-head">${item.title}</div>
+                    <div>${item.desc}</div>
+                  </div>
+                `
+                    )
+                    .join("");
+            }
+
+            document.getElementById("formSection").style.display = "none";
+            const resultSec = document.getElementById("resultSection");
+            if (resultSec) resultSec.classList.add("show");
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
     </script>
 </body>
