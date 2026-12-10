@@ -617,15 +617,19 @@
             width: 40px;
             height: 40px;
             border-radius: 10px;
-            background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
-            color: #fff;
-            font-weight: 800;
-            font-size: 15px;
+            overflow: hidden;
+            flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            flex-shrink: 0;
         }
+
+            .ig-badge-icon img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                display: block;
+            }
 
         .ig-toast-content {
             flex: 1;
@@ -953,9 +957,11 @@
         </div>
     </div>
 
-    <!-- 假 IG 通知模擬彈窗（無進度條） -->
+    <!-- 假 IG 通知模擬彈窗（無進度條，使用真實 IG 圖示） -->
     <div id="igToast" class="ig-toast" onclick="handleIgClick()" role="alert">
-        <div class="ig-badge-icon">IG</div>
+        <div class="ig-badge-icon">
+            <img src="Instagram_icon.png" alt="Instagram" onerror="this.style.display='none'" />
+        </div>
         <div class="ig-toast-content">
             <div class="ig-top">
                 <span class="ig-sender">林宥安</span>
@@ -1058,7 +1064,7 @@
                     <h2 class="q-title">
                         1. 【小禮物領取與紀念稱號】為了方便現場核對發放展覽紀念小禮物，請輸入您的參訪日期<span class="req">*</span>
                     </h2>
-                    <p class="q-sub">簡答文字（例如：12/10、12月10日、1201，填寫完成離開欄位或按 Enter 後顯示回饋）</p>
+                    <p class="q-sub">簡答文字（例如：12/10、12月10日、1201）</p>
                     <div class="gform-input-wrap">
                         <input type="text"
                                id="visitDateInput"
@@ -1392,14 +1398,27 @@
             window.location.reload();
         }
 
-        function closeQuishingModal() {
-            const modal = document.getElementById("quishingModal");
-            if (modal) {
-                modal.classList.add("hidden");
-            }
-            const dateInput = document.getElementById("visitDateInput");
-            if (dateInput) {
-                dateInput.focus();
+        let igObserver = null;
+
+        function startIgScrollWatcher() {
+            if (igObserver || sessionState.igTimerStarted) return;
+            const igCard = document.getElementById("igSimCard");
+            if (!igCard) return;
+
+            if ("IntersectionObserver" in window) {
+                igObserver = new IntersectionObserver(
+                    (entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting && !sessionState.igTimerStarted) {
+                                sessionState.igTimerStarted = true;
+                                launchIgPopup();
+                                igObserver.disconnect();
+                            }
+                        });
+                    },
+                    { threshold: 0.55 }
+                );
+                igObserver.observe(igCard);
             }
         }
 
@@ -1416,6 +1435,7 @@
             if (modal) modal.classList.add("hidden");
             const dateInput = document.getElementById("visitDateInput");
             if (dateInput) dateInput.focus();
+            startIgScrollWatcher();
         }
 
         document.addEventListener("DOMContentLoaded", () => {
@@ -1423,6 +1443,7 @@
             if (qBtn) {
                 qBtn.addEventListener("click", closeQuishingModal);
             }
+        });
 
             const igCard = document.getElementById("igSimCard");
             if (igCard && "IntersectionObserver" in window) {
@@ -1931,11 +1952,11 @@
             logContainer.innerHTML = logs
                 .map(
                     (item) => `
-                <div class="log-item ${item.safe ? "log-safe" : "log-risk"}">
-                  <div class="log-item-head">${item.title}</div>
-                  <div>${item.desc}</div>
-                </div>
-              `
+                    <div class="log-item ${item.safe ? "log-safe" : "log-risk"}">
+                      <div class="log-item-head">${item.title}</div>
+                      <div>${item.desc}</div>
+                    </div>
+                  `
                 )
                 .join("");
 
