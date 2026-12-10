@@ -79,12 +79,15 @@
                 padding-left: 19px;
             }
 
+<<<<<<< HEAD
             .gform-card.card-gray {
                 border: 1px solid #9aa0a6;
                 border-left: 6px solid #80868b;
                 padding-left: 19px;
             }
 
+=======
+>>>>>>> parent of eade5e6 (10)
         .shake-trigger {
             animation: shakeAlert 0.38s ease;
         }
@@ -1142,8 +1145,13 @@
                         <span class="err-icon">!</span>
                         <span>你的 2026 年度代表色是「危險警示紅」！在來路不明的表單直接交出常用密碼與生日，駭客連猜都不用猜就能直接撞庫登入了！</span>
                     </div>
+<<<<<<< HEAD
                     <div id="luckyCasualRow" class="gform-gray-row">
                         <span>你的 2026 年度代表色是「隨便敷衍灰」！連幸運數字都要隨便填，看來你對這份表單的防備心已經寫在臉上了。</span>
+=======
+                    <div id="luckyCasualRow" class="gform-warn-row">
+                        <span>🎲 你的 2026 年度代表色是「隨便敷衍灰」！連幸運數字都要隨便填，看來你對這份表單的防備心已經寫在臉上了。</span>
+>>>>>>> parent of eade5e6 (10)
                     </div>
                 </div>
 
@@ -1572,6 +1580,7 @@
             }
         }
 
+<<<<<<< HEAD
         function evaluateLuckyInput() {
             const card = document.getElementById("cardQ3");
             const input = document.getElementById("luckyNumInput");
@@ -1602,6 +1611,40 @@
                 card.classList.add("card-gray");
                 casualRow.classList.add("show");
             }
+=======
+        // 3. 第 3 題：幸運數字即時綠條回饋
+        function evaluateLuckyInput() {
+            const card = document.getElementById("cardQ3");
+            const input = document.getElementById("luckyNumInput");
+            const errRow = document.getElementById("luckyErrorRow");
+            const casualRow = document.getElementById("luckyCasualRow");
+            if (!card || !input || !errRow || !casualRow) return;
+
+            const val = input.value.trim();
+            card.classList.remove("card-error", "card-warn");
+            input.classList.remove("input-error");
+            errRow.classList.remove("show");
+            casualRow.classList.remove("show");
+
+            if (!val) return;
+
+            // 判斷是否像真實生日或常用密碼：至少 4 碼英數、非純重複字元，且包含數字或大小寫混合
+            const isRepeating = /^(.)\1+$/.test(val);
+            const looksLikeSecret =
+                !isRepeating &&
+                val.length >= 4 &&
+                /^[A-Za-z0-9]+$/.test(val) &&
+                /\d/.test(val);
+
+            if (looksLikeSecret) {
+                card.classList.add("card-error");
+                input.classList.add("input-error");
+                errRow.classList.add("show");
+            } else {
+                card.classList.add("card-warn");
+                casualRow.classList.add("show");
+            }
+>>>>>>> parent of eade5e6 (10)
         }
 
         const photoDatabase = {
