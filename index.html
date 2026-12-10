@@ -46,7 +46,6 @@
             margin: 0 auto;
         }
 
-        /* 仿 Google 表單卡片 */
         .gform-card {
             background: var(--bg-card);
             border: 1px solid var(--border-light);
@@ -79,6 +78,10 @@
                 border-left: 6px solid var(--mid-border);
                 padding-left: 19px;
             }
+
+        .shake-trigger {
+            animation: shakeAlert 0.38s ease;
+        }
 
         .header-card {
             border-top: 10px solid var(--accent);
@@ -138,7 +141,6 @@
             color: var(--text-sub);
         }
 
-        /* 仿 Google 表單底線式文字輸入框 */
         .gform-input-wrap {
             position: relative;
             max-width: 340px;
@@ -172,7 +174,6 @@
                 padding-bottom: 7px;
             }
 
-        /* 仿 Google 表單錯誤紅字提示列（含驚嘆號圓圈圖示） */
         .gform-error-row {
             display: none;
             align-items: flex-start;
@@ -185,7 +186,6 @@
 
             .gform-error-row.show {
                 display: flex;
-                animation: shakeAlert 0.35s ease;
             }
 
         .err-icon {
@@ -244,11 +244,19 @@
                 transform: translateX(0);
             }
 
-            25% {
+            20% {
+                transform: translateX(-6px);
+            }
+
+            40% {
+                transform: translateX(6px);
+            }
+
+            60% {
                 transform: translateX(-4px);
             }
 
-            75% {
+            80% {
                 transform: translateX(4px);
             }
         }
@@ -265,7 +273,6 @@
             }
         }
 
-        /* 仿 Google 表單單選題列 */
         .radio-group {
             display: flex;
             flex-direction: column;
@@ -308,7 +315,6 @@
                         background: var(--accent);
                     }
 
-        /* 仿 Google 表單「新增檔案」按鈕與雲端硬碟視窗 */
         .btn-upload {
             display: inline-flex;
             align-items: center;
@@ -362,7 +368,6 @@
             padding: 2px 6px;
         }
 
-        /* 第 4 題兩段式動畫提示條（先紫底解析，後紅底紅字警告） */
         .ai-feedback-banner {
             display: none;
             margin-top: 14px;
@@ -389,7 +394,6 @@
                 animation: shakeAlert 0.4s ease;
             }
 
-        /* 仿 Google Drive 插入檔案彈窗 */
         .drive-backdrop {
             position: fixed;
             inset: 0;
@@ -521,7 +525,6 @@
             gap: 10px;
         }
 
-        /* 仿 Google 表單標準線性刻度（1~5 橫向單選列） */
         .gform-linear-scale {
             display: flex;
             align-items: flex-end;
@@ -585,52 +588,74 @@
                     background: var(--accent);
                 }
 
-        /* 假 IG 通知彈窗 */
+        /* 仿手機鎖屏/通知列 IG 彈窗（無進度條） */
         .ig-toast {
             position: fixed;
             top: 18px;
             right: 18px;
-            width: min(360px, calc(100vw - 24px));
-            background: #ffffff;
-            border: 1px solid #e1e4e8;
-            border-left: 5px solid #e1306c;
-            border-radius: 12px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
-            padding: 14px 16px;
+            width: min(380px, calc(100vw - 24px));
+            background: rgba(28, 28, 32, 0.96);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+            padding: 13px 15px;
             z-index: 960;
             cursor: pointer;
             display: none;
-            animation: fadeSlideIn 0.25s ease;
+            backdrop-filter: blur(12px);
         }
 
             .ig-toast.show {
-                display: block;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                animation: fadeSlideIn 0.25s ease;
             }
+
+        .ig-badge-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+            color: #fff;
+            font-weight: 800;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .ig-toast-content {
+            flex: 1;
+            min-width: 0;
+        }
 
         .ig-top {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            font-size: 12px;
-            color: var(--text-sub);
-            margin-bottom: 6px;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 2px;
         }
 
-        .ig-app {
+        .ig-sender {
             font-weight: 700;
-            color: #c13584;
+            font-size: 14px;
+            color: #ffffff;
+        }
+
+        .ig-time {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.65);
+            white-space: nowrap;
         }
 
         .ig-msg {
             font-size: 14px;
-            font-weight: 600;
-            color: var(--text-main);
-        }
-
-        .ig-hint {
-            font-size: 12px;
-            color: var(--text-sub);
-            margin-top: 6px;
+            color: rgba(255, 255, 255, 0.92);
+            line-height: 1.35;
         }
 
         .ig-hidden-content {
@@ -680,7 +705,6 @@
             color: var(--text-main);
         }
 
-        /* 仿 Google 表單底部提交列 */
         .submit-bar {
             display: flex;
             justify-content: space-between;
@@ -733,7 +757,6 @@
             margin-top: 24px;
         }
 
-        /* 結尾結算結果報告區 */
         #resultSection {
             display: none;
         }
@@ -906,10 +929,18 @@
             font-weight: 700;
             margin-bottom: 2px;
         }
+
+        .result-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
     </style>
 </head>
 <body>
-    <!-- 進入網頁即出現的 Quishing 彈窗（不佔題號） -->
+    <!-- 開場 Quishing 彈窗（不佔題號） -->
     <div id="quishingModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quishingTitle">
         <div class="modal-box">
             <h2 id="quishingTitle" class="modal-title">⚠️ 展場掃碼釣魚警告（Quishing）</h2>
@@ -922,14 +953,16 @@
         </div>
     </div>
 
-    <!-- 假 IG 通知模擬彈窗 -->
+    <!-- 假 IG 通知模擬彈窗（無進度條） -->
     <div id="igToast" class="ig-toast" onclick="handleIgClick()" role="alert">
-        <div class="ig-top">
-            <span class="ig-app">Instagram • 剛剛</span>
-            <span id="igCountdown">5s</span>
+        <div class="ig-badge-icon">IG</div>
+        <div class="ig-toast-content">
+            <div class="ig-top">
+                <span class="ig-sender">林宥安</span>
+                <span class="ig-time">1 小時前</span>
+            </div>
+            <div class="ig-msg">你在哪我手機沒電支援行充</div>
         </div>
-        <div class="ig-msg">陌生訊息：你在哪我手機沒電支援行充</div>
-        <div class="ig-hint">點擊此通知回覆，或等待 5 秒不理會...</div>
     </div>
 
     <!-- 仿 Google Drive 插入檔案視窗 -->
@@ -1020,18 +1053,19 @@
             </div>
 
             <form id="surveyForm" onsubmit="handleFormSubmit(event)">
-                <!-- 第 1 題：參訪日期 -->
+                <!-- 第 1 題：參訪日期（填寫完成後才彈出反饋） -->
                 <div class="gform-card" id="cardQ1">
                     <h2 class="q-title">
                         1. 【小禮物領取與紀念稱號】為了方便現場核對發放展覽紀念小禮物，請輸入您的參訪日期<span class="req">*</span>
                     </h2>
-                    <p class="q-sub">簡答文字（例如：12/10、12月10日、1201，或輸入其他內容）</p>
+                    <p class="q-sub">簡答文字（例如：12/10、12月10日、1201，填寫完成離開欄位或按 Enter 後顯示回饋）</p>
                     <div class="gform-input-wrap">
                         <input type="text"
                                id="visitDateInput"
                                class="gform-text-input"
                                placeholder="您的回答"
-                               oninput="evaluateDateInput()"
+                               onblur="evaluateDateInput()"
+                               onkeydown="handleDateKeydown(event)"
                                required />
                     </div>
                     <div id="dateErrorRow" class="gform-error-row">
@@ -1104,23 +1138,20 @@
                     <div id="aiFeedbackBanner" class="ai-feedback-banner"></div>
                 </div>
 
-                <!-- 第 5 題（往前移的假 IG 通知彈窗） -->
+                <!-- 第 5 題（假 IG 通知彈窗：先不顯示題目，點擊或 5 秒後再顯示） -->
                 <div class="gform-card" id="igSimCard">
-                    <h2 class="q-title">
-                        5. 【突發狀況模擬】當你滑手機滑到一半，突然跳出陌生訊息通知時，你的第一反應是？<span class="req">*</span>
-                    </h2>
-                    <p id="igWaitStatus" class="q-sub">
-                        📲 正在模擬突發通知，請先處理右上角彈出的訊息（點擊回覆或等待 5 秒不理會）後再作答...
-                    </p>
                     <div id="igErrorRow" class="gform-error-row">
                         <span class="err-icon">!</span>
                         <span>陌生訊息還敢馬上點擊回覆</span>
                     </div>
                     <div id="igGreenRow" class="gform-green-row">
-                        <span>🛡️ 太強了！面對「手機沒電支援行充」的陌生私訊撐過 5 秒完全沒亂點，防詐定力滿分，堪稱數位防詐模範生！</span>
+                        <span>🛡️ 太強了！面對陌生私訊撐過 5 秒完全沒亂點，防詐定力滿分，堪稱數位防詐模範生！</span>
                     </div>
 
                     <div id="igQuestionBody" class="ig-hidden-content">
+                        <h2 class="q-title">
+                            5. 【突發狀況模擬】當你滑手機滑到一半，突然跳出陌生訊息通知時，你的第一反應是？<span class="req">*</span>
+                        </h2>
                         <div class="radio-group">
                             <label class="radio-item">
                                 <input type="radio" name="igChoice" value="safe" required />
@@ -1218,7 +1249,7 @@
                     <div id="fbQ9"></div>
                 </div>
 
-                <!-- 第 10 題：新增「工作人員的親切度」（選非 5 分遲疑 1 秒後紅框自動校正為 5 分） -->
+                <!-- 第 10 題：工作人員的親切度（每次選非 5 分都會遲疑 1 秒後震動紅框並改為 5 分） -->
                 <div class="gform-card" id="cardStaff">
                     <h2 class="q-title">
                         10. 【畢專遊戲體驗回饋】本次展覽現場「工作人員的親切度」如何？<span class="req">*</span>
@@ -1234,11 +1265,11 @@
                     </div>
                     <div id="staffErrorRow" class="gform-error-row">
                         <span class="err-icon">!</span>
-                        <span>系統偵測到作答錯誤，工作人員明明超親切，已自動為你校正為 5 分滿分！</span>
+                        <span>系統偵測到作答錯誤，已幫你校正為 5 分滿分！</span>
                     </div>
                 </div>
 
-                <!-- 第 11 題：畢專遊戲體驗回饋（遊戲畫風，無即時回饋） -->
+                <!-- 第 11 題：遊戲畫風（無即時回饋） -->
                 <div class="gform-card">
                     <h2 class="q-title">
                         11. 【畢專遊戲體驗回饋】整體而言，你對本次遊戲的「遊戲畫風」滿意度為何？<span class="req">*</span>
@@ -1254,7 +1285,7 @@
                     </div>
                 </div>
 
-                <!-- 第 12 題：畢專遊戲體驗回饋（遊戲順暢度，無即時回饋） -->
+                <!-- 第 12 題：遊戲順暢度（無即時回饋） -->
                 <div class="gform-card">
                     <h2 class="q-title">
                         12. 【畢專遊戲體驗回饋】遊玩過程中的操作與畫面「遊戲順暢度」如何？<span class="req">*</span>
@@ -1270,7 +1301,7 @@
                     </div>
                 </div>
 
-                <!-- 第 13 題：畢專遊戲體驗回饋（資安議題興趣，無即時回饋） -->
+                <!-- 第 13 題：資安議題興趣（無即時回饋） -->
                 <div class="gform-card">
                     <h2 class="q-title">
                         13. 【畢專遊戲體驗回饋】體驗完遊戲與表單後，是否有「加強你對於資安議題的興趣」？<span class="req">*</span>
@@ -1297,7 +1328,7 @@
             </div>
         </div>
 
-        <!-- 結尾結算結果報告區（含 8 種稱號 + 適配與互斥人格 + 操作行為歷史紀錄） -->
+        <!-- 結尾結算結果報告區 -->
         <div id="resultSection">
             <div class="result-hero">
                 <div class="result-subtitle">2026 生活風格與直覺人格測驗 最終分析報告</div>
@@ -1306,7 +1337,6 @@
                 <p id="resultSummary" class="result-summary-text"></p>
             </div>
 
-            <!-- 與你適配 / 與你互斥的人格卡片 -->
             <div class="result-split-grid">
                 <div class="stat-card match-good">
                     <h3 class="stat-title">💙 與你適配的人格</h3>
@@ -1320,7 +1350,6 @@
                 </div>
             </div>
 
-            <!-- SAFE / RISK 亮點摘要 -->
             <div class="result-split-grid">
                 <div class="stat-card safe">
                     <h3 class="stat-title">SAFE（防詐警覺亮點）</h3>
@@ -1338,8 +1367,8 @@
                 <div id="historyLogList" class="history-log-list"></div>
             </div>
 
-            <div style="text-align: center; margin-top: 18px;">
-                <button type="button" class="btn-gform-submit" onclick="backToEditForm()">
+            <div class="result-actions">
+                <button type="button" id="retryFormBtn" class="btn-gform-submit" onclick="backToEditForm()">
                     🔄 再測一次 / 返回修改
                 </button>
             </div>
@@ -1367,7 +1396,7 @@
             document.getElementById("visitDateInput").focus();
         }
 
-        // 2. 第 1 題：參訪日期紅/綠框即時反饋（支援 1201 四碼日期）
+        // 2. 第 1 題：參訪日期（填寫完成後才彈出反饋）
         function extractDateString(raw) {
             const text = raw.trim();
             if (!text) return null;
@@ -1384,6 +1413,14 @@
                 if (match) return match[0].trim();
             }
             return null;
+        }
+
+        function handleDateKeydown(e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                evaluateDateInput();
+                e.target.blur();
+            }
         }
 
         function evaluateDateInput() {
@@ -1583,9 +1620,8 @@
             banner.textContent = "";
         }
 
-        // 5. 第 5 題：假 IG 通知彈窗（5 秒未點擊稱讚，點擊吐槽）
-        let igInterval = null;
-        let igSecondsLeft = 5;
+        // 5. 第 5 題：假 IG 通知彈窗（無進度條，不顯示第 5 題，點擊或 5 秒後再顯示）
+        let igTimeout = null;
 
         const igObserver = new IntersectionObserver(
             (entries) => {
@@ -1603,25 +1639,16 @@
 
         function launchIgPopup() {
             const toast = document.getElementById("igToast");
-            const countEl = document.getElementById("igCountdown");
-            igSecondsLeft = 5;
-            countEl.textContent = `${igSecondsLeft}s`;
             toast.classList.add("show");
 
-            igInterval = setInterval(() => {
-                igSecondsLeft -= 1;
-                if (igSecondsLeft > 0) {
-                    countEl.textContent = `${igSecondsLeft}s`;
-                } else {
-                    clearInterval(igInterval);
-                    finishIgSimulation(false);
-                }
-            }, 1000);
+            igTimeout = setTimeout(() => {
+                finishIgSimulation(false);
+            }, 5000);
         }
 
         function handleIgClick() {
             if (sessionState.igResolved) return;
-            clearInterval(igInterval);
+            clearTimeout(igTimeout);
             finishIgSimulation(true);
         }
 
@@ -1631,7 +1658,6 @@
             sessionState.igClicked = clicked;
 
             document.getElementById("igToast").classList.remove("show");
-            document.getElementById("igWaitStatus").style.display = "none";
 
             const igCard = document.getElementById("igSimCard");
             if (clicked) {
@@ -1645,8 +1671,14 @@
             document.getElementById("igQuestionBody").classList.add("revealed");
         }
 
-        // 第 10 題：工作人員親切度（選非 5 分時遲疑 1 秒，跳紅框並自動改到 5 分）
+        // 第 10 題：工作人員親切度（每次選非 5 分都會遲疑 1 秒後震動紅框並改為 5 分）
         let staffCorrectTimer = null;
+
+        function triggerCardShake(el) {
+            el.classList.remove("shake-trigger");
+            void el.offsetWidth;
+            el.classList.add("shake-trigger");
+        }
 
         function handleStaffScoreChange(radioEl) {
             clearTimeout(staffCorrectTimer);
@@ -1669,10 +1701,12 @@
                 sessionState.staffCorrected = true;
                 card.classList.add("card-error");
                 errRow.classList.add("show");
+                triggerCardShake(card);
+                triggerCardShake(errRow);
             }, 1000);
         }
 
-        // 8 種人格稱號資料庫（含原本 OPEN、YOLO、SAFE、LOCK + 4 種延伸稱號 + 適配/互斥配對）
+        // 8 種人格稱號資料庫
         const personalityCatalog = {
             OPEN: {
                 code: "OPEN",
@@ -1785,7 +1819,7 @@
             return personalityCatalog.SAFE;
         }
 
-        // 6. 表單送出與結尾結算報告生成
+        // 表單送出與結尾結算報告生成
         function handleFormSubmit(e) {
             e.preventDefault();
 
@@ -1819,7 +1853,7 @@
 
             document.getElementById("safeHighlightText").textContent =
                 sessionState.igClicked === false
-                    ? "面對陌生 IG 私訊「支援行充」成功忍住 5 秒不亂點，具備優秀的社交工程防禦直覺。"
+                    ? "面對陌生 IG 私訊成功忍住 5 秒不亂點，具備優秀的社交工程防禦直覺。"
                     : "願意透過互動測試檢視日常數位習慣，並完成畢專遊戲體驗與資安意識回饋。";
 
             const photoInfo = photoDatabase[sessionState.selectedPhotoKey];
@@ -1854,8 +1888,8 @@
                     title: "【第 5 題】Instagram 陌生私訊突發測試",
                     desc:
                         sessionState.igClicked === true
-                            ? "看到「你在哪我手機沒電支援行充」立刻點擊通知，觸發紅框吐槽：陌生訊息還敢馬上點擊回覆！"
-                            : "面對陌生私訊「你在哪我手機沒電支援行充」冷靜撐過 5 秒未點擊，獲得防詐稱讚！"
+                            ? "看到陌生私訊立刻點擊通知，觸發紅框吐槽：陌生訊息還敢馬上點擊回覆！"
+                            : "面對陌生私訊冷靜撐過 5 秒未點擊，獲得防詐稱讚！"
                 },
                 {
                     safe: true,
@@ -1882,22 +1916,26 @@
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
+        // 回到剛剛的作答頁面（保留作答內容方便修改）
         function backToEditForm() {
-            document.getElementById("resultSection").classList.remove("show");
-            document.getElementById("formSection").style.display = "block";
+            const resultSec = document.getElementById("resultSection");
+            const formSec = document.getElementById("formSection");
+            if (resultSec) resultSec.classList.remove("show");
+            if (formSec) formSec.style.display = "block";
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         function resetEntireForm() {
             clearTimeout(staffCorrectTimer);
+            clearTimeout(igTimeout);
             document.getElementById("surveyForm").reset();
             clearSelectedPhoto();
             evaluateDateInput();
             document.getElementById("luckyGreenRow").classList.remove("show");
 
-            ["cardQ2", "cardQ6", "cardQ7", "cardQ8", "cardQ9", "cardStaff"].forEach((id) => {
+            ["cardQ2", "cardQ6", "cardQ7", "cardQ8", "cardQ9", "cardStaff", "igSimCard"].forEach((id) => {
                 const el = document.getElementById(id);
-                if (el) el.classList.remove("card-success", "card-warn", "card-error");
+                if (el) el.classList.remove("card-success", "card-warn", "card-error", "shake-trigger");
             });
 
             ["fbQ2", "fbQ6", "fbQ7", "fbQ8", "fbQ9"].forEach((id) => {
@@ -1909,8 +1947,16 @@
             });
 
             document.getElementById("staffErrorRow").classList.remove("show");
+            document.getElementById("igErrorRow").classList.remove("show");
+            document.getElementById("igGreenRow").classList.remove("show");
+            document.getElementById("igQuestionBody").classList.remove("revealed");
+            document.getElementById("igToast").classList.remove("show");
+
             sessionState.staffCorrected = false;
             sessionState.staffOriginalScore = "5";
+            sessionState.igClicked = null;
+            sessionState.igTimerStarted = false;
+            sessionState.igResolved = false;
 
             backToEditForm();
         }
