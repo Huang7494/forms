@@ -1,1316 +1,854 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 生活風格與直覺人格圖鑑 - Google 表單</title>
-  <link rel="icon" href="https://ssl.gstatic.com/docs/spreadsheets/forms/favicon_qp2.png" />
-  <style>
-    :root {
-      --bg-purple: #f0ebf8;
-      --primary-purple: #673ab7;
-      --primary-hover: #5e35b1;
-      --focus-blue: #4285f4;
-      --card-bg: #ffffff;
-      --border-color: #dadce0;
-      --text-main: #202124;
-      --text-sub: #5f6368;
-      --danger-red: #d93025;
-      --safe-green: #188038;
-    }
-
-    * {
-      box-sizing: border-box;
-      font-family: "Roboto", "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      padding: 12px 12px 64px;
-      background-color: var(--bg-purple);
-      color: var(--text-main);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .form-wrapper {
-      width: 100%;
-      max-width: 640px;
-    }
-
-    /* Google 表單經典卡片 */
-    .g-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 24px 24px 22px;
-      margin-bottom: 12px;
-      position: relative;
-      transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .g-card.active-focus {
-      box-shadow: 0 2px 6px rgba(60, 64, 67, 0.18);
-    }
-
-    .g-card.active-focus::before {
-      content: "";
-      position: absolute;
-      left: -1px;
-      top: -1px;
-      bottom: -1px;
-      width: 6px;
-      background-color: var(--focus-blue);
-      border-radius: 8px 0 0 8px;
-    }
-
-    .g-header-card {
-      border-top: 10px solid var(--primary-purple);
-      padding-top: 22px;
-    }
-
-    .g-title {
-      font-size: 32px;
-      font-weight: 400;
-      line-height: 1.25;
-      margin: 0 0 12px;
-      letter-spacing: -0.2px;
-    }
-
-    .g-desc {
-      font-size: 14px;
-      color: var(--text-main);
-      line-height: 1.55;
-      margin: 0 0 16px;
-    }
-
-    .g-account-divider {
-      border-top: 1px solid var(--border-color);
-      margin: 0 -24px;
-      padding: 14px 24px 0;
-      font-size: 14px;
-      color: var(--text-sub);
-    }
-
-    .g-account-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .g-account-email {
-      font-weight: 700;
-      color: var(--text-sub);
-    }
-
-    .g-switch-link {
-      color: #1a73e8;
-      text-decoration: none;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .g-cloud-status {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-top: 10px;
-    }
-
-    .g-required-legend {
-      border-top: 1px solid var(--border-color);
-      margin: 14px -24px 0;
-      padding: 12px 24px 0;
-      color: var(--danger-red);
-      font-size: 14px;
-    }
-
-    /* 題目標題 */
-    .q-header {
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.5;
-      margin: 0 0 6px;
-      color: var(--text-main);
-    }
-
-    .q-star {
-      color: var(--danger-red);
-      margin-left: 4px;
-    }
-
-    .q-helper {
-      font-size: 13px;
-      color: var(--text-sub);
-      margin: 0 0 16px;
-      line-height: 1.45;
-    }
-
-    /* 原生單選圓圈選項 */
-    .g-radio-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 8px 4px;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .g-radio-circle {
-      width: 20px;
-      height: 20px;
-      border: 2px solid #5f6368;
-      border-radius: 50%;
-      margin-top: 1px;
-      flex-shrink: 0;
-      position: relative;
-      transition: border-color 0.15s;
-    }
-
-    .g-radio-item:hover .g-radio-circle {
-      border-color: var(--text-main);
-    }
-
-    .g-radio-item.checked .g-radio-circle {
-      border-color: var(--primary-purple);
-    }
-
-    .g-radio-item.checked .g-radio-circle::after {
-      content: "";
-      width: 10px;
-      height: 10px;
-      background-color: var(--primary-purple);
-      border-radius: 50%;
-      position: absolute;
-      top: 3px;
-      left: 3px;
-    }
-
-    .g-radio-label {
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--text-main);
-    }
-
-    /* 原生簡答底線輸入框 */
-    .g-short-input-wrap {
-      width: 100%;
-      max-width: 340px;
-      position: relative;
-      margin-top: 8px;
-    }
-
-    .g-short-input {
-      width: 100%;
-      border: none;
-      border-bottom: 1px solid #dadce0;
-      padding: 8px 0;
-      font-size: 14px;
-      color: var(--text-main);
-      outline: none;
-      background: transparent;
-      transition: border-bottom 0.2s;
-    }
-
-    .g-short-input:focus {
-      border-bottom: 2px solid var(--primary-purple);
-      padding-bottom: 7px;
-    }
-
-    /* 選擇當下的心理測驗即時反饋框 */
-    .instant-feedback {
-      margin-top: 14px;
-      padding: 10px 14px;
-      background-color: #f8f6fc;
-      border-left: 3px solid var(--primary-purple);
-      border-radius: 0 6px 6px 0;
-      font-size: 13px;
-      color: #4a148c;
-      line-height: 1.5;
-      display: none;
-      animation: fadeSlide 0.25s ease-out;
-    }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* 原生新增檔案按鈕與已上傳檔案膠囊 */
-    .g-add-file-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border: 1px solid var(--border-color);
-      border-radius: 4px;
-      background: #ffffff;
-      color: #1a73e8;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .g-add-file-btn:hover {
-      background: #f6fafe;
-      border-color: #d2e3fc;
-    }
-
-    .g-file-chip {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      max-width: 420px;
-      margin-top: 10px;
-      padding: 8px 12px;
-      border: 1px solid var(--border-color);
-      border-radius: 4px;
-      background: #fff;
-    }
-
-    .g-file-chip-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      overflow: hidden;
-    }
-
-    .g-file-chip-name {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .g-file-remove {
-      background: none;
-      border: none;
-      color: var(--text-sub);
-      font-size: 18px;
-      cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 50%;
-    }
-
-    .g-file-remove:hover {
-      background: #f1f3f4;
-    }
-
-    /* 底部送出與清除列 */
-    .g-actions-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 14px;
-    }
-
-    .g-btn-submit {
-      background-color: var(--primary-purple);
-      color: #ffffff;
-      border: none;
-      border-radius: 4px;
-      padding: 10px 24px;
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: 0.25px;
-      cursor: pointer;
-      box-shadow: 0 1px 2px rgba(60, 64, 67, 0.3);
-      transition: background 0.15s;
-    }
-
-    .g-btn-submit:hover {
-      background-color: var(--primary-hover);
-    }
-
-    .g-btn-clear {
-      background: transparent;
-      border: none;
-      color: var(--primary-purple);
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      padding: 8px 12px;
-      border-radius: 4px;
-    }
-
-    .g-btn-clear:hover {
-      background: rgba(103, 58, 183, 0.06);
-    }
-
-    .g-footer {
-      text-align: center;
-      margin-top: 24px;
-      font-size: 12px;
-      color: var(--text-sub);
-      line-height: 1.6;
-    }
-
-    .g-forms-logo {
-      font-size: 20px;
-      color: #5f6368;
-      margin-top: 14px;
-      letter-spacing: -0.3px;
-    }
-
-    .g-forms-logo b {
-      font-weight: 500;
-    }
-
-    /* ================= 高擬真 Google Drive 插入檔案彈窗 ================= */
-    .drive-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      display: none;
-      justify-content: center;
-      align-items: center;
-      z-index: 1000;
-      padding: 16px;
-    }
-
-    .drive-dialog {
-      background: #ffffff;
-      width: 100%;
-      max-width: 720px;
-      border-radius: 8px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      animation: dialogIn 0.18s ease-out;
-    }
-
-    @keyframes dialogIn {
-      from { opacity: 0; transform: scale(0.96); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .drive-header {
-      padding: 16px 24px 0;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .drive-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .drive-title {
-      font-size: 18px;
-      font-weight: 400;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .drive-close-x {
-      background: none;
-      border: none;
-      font-size: 22px;
-      color: var(--text-sub);
-      cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 50%;
-    }
-
-    .drive-close-x:hover {
-      background: #f1f3f4;
-    }
-
-    .drive-tabs {
-      display: flex;
-      gap: 24px;
-    }
-
-    .drive-tab {
-      padding: 10px 4px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-sub);
-      border-bottom: 3px solid transparent;
-      cursor: pointer;
-    }
-
-    .drive-tab.active {
-      color: #1a73e8;
-      border-bottom-color: #1a73e8;
-    }
-
-    .drive-breadcrumb {
-      padding: 10px 24px;
-      font-size: 13px;
-      color: var(--text-sub);
-      background: #f8f9fa;
-      border-bottom: 1px solid #eee;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .drive-list-header {
-      display: grid;
-      grid-template-columns: 56px 1fr 110px 80px;
-      padding: 8px 24px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-sub);
-      border-bottom: 1px solid #eee;
-    }
-
-    .drive-file-list {
-      max-height: 330px;
-      overflow-y: auto;
-    }
-
-    .drive-row {
-      display: grid;
-      grid-template-columns: 56px 1fr 110px 80px;
-      align-items: center;
-      padding: 10px 24px;
-      border-bottom: 1px solid #f1f3f4;
-      cursor: pointer;
-      transition: background 0.12s;
-    }
-
-    .drive-row:hover {
-      background: #f8f9fa;
-    }
-
-    .drive-row.selected {
-      background: #e8f0fe;
-    }
-
-    .drive-thumb-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 4px;
-      border: 1px solid #dadce0;
-      background: #f1f3f4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      font-size: 20px;
-    }
-
-    .drive-thumb-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .drive-file-info {
-      padding-right: 12px;
-      overflow: hidden;
-    }
-
-    .drive-file-title {
-      font-size: 14px;
-      color: var(--text-main);
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .drive-file-sub {
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-top: 2px;
-    }
-
-    .drive-meta {
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-
-    .drive-footer {
-      padding: 12px 24px;
-      border-top: 1px solid var(--border-color);
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      background: #fff;
-    }
-
-    .drive-btn-cancel {
-      background: #fff;
-      border: 1px solid var(--border-color);
-      color: #1a73e8;
-      padding: 8px 18px;
-      border-radius: 4px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .drive-btn-insert {
-      background: #1a73e8;
-      border: none;
-      color: #fff;
-      padding: 8px 22px;
-      border-radius: 4px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .drive-btn-insert:disabled {
-      background: #dadce0;
-      color: #80868b;
-      cursor: not-allowed;
-    }
-
-    /* ================= 最終結尾報告區 ================= */
-    #resultView {
-      display: none;
-      width: 100%;
-      max-width: 640px;
-    }
-
-    .persona-hero {
-      background: linear-gradient(135deg, #5e35b1, #3949ab);
-      color: #ffffff;
-      border-radius: 8px;
-      padding: 28px 24px;
-      text-align: center;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-    }
-
-    .persona-code {
-      display: inline-block;
-      background: #ffd54f;
-      color: #202124;
-      font-size: 36px;
-      font-weight: 900;
-      letter-spacing: 4px;
-      padding: 6px 26px;
-      border-radius: 40px;
-      margin: 8px 0 12px;
-    }
-
-    .persona-name {
-      font-size: 22px;
-      font-weight: 700;
-      margin: 0 0 8px;
-    }
-
-    .persona-summary {
-      font-size: 14px;
-      line-height: 1.65;
-      margin: 0;
-      opacity: 0.95;
-    }
-
-    /* 適配與相斥雙欄卡片 */
-    .match-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 520px) {
-      .match-grid { grid-template-columns: 1fr; }
-    }
-
-    .match-card {
-      background: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 16px;
-    }
-
-    .match-card.good { border-top: 4px solid var(--safe-green); }
-    .match-card.bad { border-top: 4px solid var(--danger-red); }
-
-    .match-tag {
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .match-card.good .match-tag { color: var(--safe-green); }
-    .match-card.bad .match-tag { color: var(--danger-red); }
-
-    /* 黑歷史時間軸 */
-    .log-entry {
-      border-left: 3px solid #dadce0;
-      padding: 8px 12px;
-      margin-bottom: 10px;
-      background: #f8f9fa;
-      border-radius: 0 6px 6px 0;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .log-entry.risk { border-left-color: var(--danger-red); background: #fce8e6; }
-    .log-entry.corrected { border-left-color: #f9ab00; background: #fef7e0; }
-    .log-entry.safe { border-left-color: var(--safe-green); background: #e6f4ea; }
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2026 生活風格與直覺人格測驗 × 畢專體驗回饋</title>
+    <style>
+        :root {
+            --bg-page: #f0ebf8;
+            --bg-card: #ffffff;
+            --accent: #673ab7;
+            --accent-dark: #512da8;
+            --text-main: #202124;
+            --text-sub: #5f6368;
+            --border-light: #dadce0;
+            --err-bg: #fce8e6;
+            --err-border: #d93025;
+            --err-text: #c5221f;
+            --ok-bg: #e6f4ea;
+            --ok-border: #1e8e3e;
+            --ok-text: #137333;
+            --ai-bg: #f3effb;
+            --ai-border: #673ab7;
+            --ai-text: #4527a0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px 14px 72px;
+            font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-card {
+            border-top: 10px solid var(--accent);
+        }
+
+        .form-title {
+            margin: 0 0 8px;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .form-desc {
+            margin: 0;
+            color: var(--text-sub);
+            font-size: 14px;
+        }
+
+        .q-title {
+            margin: 0 0 10px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .req {
+            color: var(--err-border);
+            margin-left: 2px;
+        }
+
+        .q-sub {
+            margin: 0 0 12px;
+            font-size: 13px;
+            color: var(--text-sub);
+        }
+
+        .option-list label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .text-input {
+            width: 100%;
+            max-width: 380px;
+            padding: 10px 12px;
+            font-size: 15px;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+            .text-input:focus {
+                border-color: var(--accent);
+                box-shadow: 0 0 0 2px rgba(103, 58, 183, 0.14);
+            }
+
+            .text-input.input-error {
+                border-color: var(--err-border);
+                box-shadow: 0 0 0 2px rgba(217, 48, 37, 0.18);
+            }
+
+            .text-input.input-success {
+                border-color: var(--ok-border);
+                box-shadow: 0 0 0 2px rgba(30, 142, 62, 0.18);
+            }
+
+        .feedback-box {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .feedback-red {
+            display: block;
+            background: var(--err-bg);
+            border-left: 4px solid var(--err-border);
+            color: var(--err-text);
+            animation: shakeAlert 0.35s ease;
+        }
+
+        .feedback-green {
+            display: block;
+            background: var(--ok-bg);
+            border-left: 4px solid var(--ok-border);
+            color: var(--ok-text);
+            animation: fadeSlideIn 0.25s ease;
+        }
+
+        @keyframes shakeAlert {
+            0%, 100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: var(--accent);
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+            .btn-secondary:hover {
+                background: #f8f6fc;
+                border-color: var(--accent);
+            }
+
+        .picker-panel {
+            display: none;
+            margin-top: 12px;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 12px;
+            background: #fafafa;
+        }
+
+            .picker-panel.show {
+                display: block;
+                animation: fadeSlideIn 0.2s ease;
+            }
+
+        .picker-header {
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+        }
+
+        .photo-option {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            text-align: left;
+            background: #fff;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 8px;
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.15s;
+        }
+
+            .photo-option:hover {
+                border-color: var(--accent);
+                transform: translateY(-1px);
+            }
+
+            .photo-option img {
+                width: 54px;
+                height: 54px;
+                object-fit: cover;
+                border-radius: 6px;
+                flex-shrink: 0;
+                background: #eee;
+            }
+
+        .photo-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            word-break: break-all;
+        }
+
+        .photo-tag {
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-top: 2px;
+        }
+
+        .selected-chip {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            background: #f8f9fa;
+            font-size: 14px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .ai-box {
+            margin-top: 10px;
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .ai-stage-1 {
+            display: block;
+            background: var(--ai-bg);
+            border-left: 4px solid var(--ai-border);
+            color: var(--ai-text);
+            animation: fadeSlideIn 0.25s ease;
+        }
+
+        .ai-stage-2 {
+            display: block;
+            background: var(--err-bg);
+            border-left: 4px solid var(--err-border);
+            color: var(--err-text);
+            font-weight: 700;
+            animation: shakeAlert 0.35s ease;
+        }
+
+        .ig-toast {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            width: min(360px, calc(100vw - 28px));
+            background: #ffffff;
+            border: 1px solid #e1e4e8;
+            border-left: 5px solid #e1306c;
+            border-radius: 12px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+            padding: 14px 16px;
+            z-index: 950;
+            cursor: pointer;
+            display: none;
+            animation: fadeSlideIn 0.25s ease;
+        }
+
+            .ig-toast.show {
+                display: block;
+            }
+
+        .ig-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-bottom: 6px;
+        }
+
+        .ig-app {
+            font-weight: 700;
+            color: #c13584;
+        }
+
+        .ig-msg {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .ig-hint {
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-top: 6px;
+        }
+
+        .ig-hidden-content {
+            display: none;
+        }
+
+            .ig-hidden-content.revealed {
+                display: block;
+                animation: fadeSlideIn 0.25s ease;
+            }
+
+        .scale-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .scale-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--border-light);
+            background: #fff;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.15s;
+        }
+
+            .scale-pill input {
+                display: none;
+            }
+
+            .scale-pill.active {
+                background: var(--accent);
+                color: #fff;
+                border-color: var(--accent);
+            }
+
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-top: 6px;
+            max-width: 260px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 11px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+            .btn-primary:hover {
+                background: var(--accent-dark);
+            }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+
+            .modal-backdrop.hidden {
+                display: none;
+            }
+
+        .modal-box {
+            max-width: 460px;
+            width: 100%;
+            background: #fff;
+            border-top: 6px solid var(--err-border);
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-title {
+            margin: 0 0 10px;
+            font-size: 20px;
+            color: var(--err-text);
+        }
+
+        .modal-body {
+            margin: 0 0 18px;
+            font-size: 15px;
+            color: var(--text-main);
+        }
+
+        .submit-note {
+            margin-top: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ok-text);
+            display: none;
+        }
+    </style>
 </head>
 <body>
-
-  <!-- ================= 偽裝 Google 表單主體 ================= -->
-  <div class="form-wrapper" id="formView">
-    <!-- 標題卡 -->
-    <div class="g-card g-header-card" onclick="focusCard(this)">
-      <h1 class="g-title">2026 生活風格與直覺人格圖鑑</h1>
-      <p class="g-desc">
-        透過 7 個日常直覺情境與視覺偏好，AI 演算法將為你解析隱藏的性格色彩、社交能量以及專屬的四字靈魂代號！本問卷僅需約 1 分鐘完成。
-      </p>
-      <div class="g-account-divider">
-        <div class="g-account-row">
-          <div>
-            <span class="g-account-email">exhibition.guest2026@gmail.com</span>
-            <span> 未共用</span>
-          </div>
-          <span class="g-switch-link">切換帳戶</span>
+    <!-- 進入網頁即出現的 Quishing 彈窗（不佔題號） -->
+    <div id="quishingModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quishingTitle">
+        <div class="modal-box">
+            <h2 id="quishingTitle" class="modal-title">⚠️ 防詐突擊提醒（Quishing）</h2>
+            <p class="modal-body">
+                展場立牌的 QR Code 你看都沒看就掃？！萬一這個 QR Code 被有心人士貼上惡意貼紙覆蓋（Quishing 掃碼釣魚），你掃下去就進到假表單了！
+            </p>
+            <button type="button" class="btn-primary" onclick="closeQuishingModal()">
+                好啦我懂了，進入第 1 題 →
+            </button>
         </div>
-        <div class="g-cloud-status">
-          <span>☁️ 已儲存草稿</span>
+    </div>
+
+    <!-- 假 IG 通知模擬彈窗 -->
+    <div id="igToast" class="ig-toast" onclick="handleIgClick()" role="alert">
+        <div class="ig-top">
+            <span class="ig-app">Instagram • 剛剛</span>
+            <span id="igCountdown">5s</span>
         </div>
-      </div>
-      <div class="g-required-legend">* 表示必填問題</div>
+        <div class="ig-msg">陌生訊息：你在哪我手機沒電支援行充</div>
+        <div class="ig-hint">點擊此通知回覆，或等待 5 秒不理會...</div>
     </div>
 
-    <!-- 第 1 題 -->
-    <div class="g-card" id="card1" onclick="focusCard(this)">
-      <div class="q-header">1. 週五晚上剛拿到期待已久的演唱會門票，你最想怎麼分享這份喜悅？<span class="q-star">*</span></div>
-      <div class="q-helper">請依照你的第一直覺選擇</div>
-
-      <div class="g-radio-item" id="q1_A" onclick="selectRadio(1, 'A', true, '立刻拍下實體票券＋自拍發公開限動並標記場館', '✨ 哇！你是感染力滿分的「氣氛製造機」，快樂就是要第一時間跟全世界分享！')">
-        <span class="g-radio-circle"></span>
-        <span class="g-radio-label">立刻拍下實體票券＋自拍發到公開限動，標記場館地點跟大家炫耀！</span>
-      </div>
-      <div class="g-radio-item" id="q1_B" onclick="selectRadio(1, 'B', false, '只拍場館外觀，等回家後再發文紀錄', '🌙 你屬於「細水長流型」的品味家，懂得把最美好的當下留給自己！')">
-        <span class="g-radio-circle"></span>
-        <span class="g-radio-label">只拍一張場館外觀或周邊商品照，等演唱會結束回家後再發文紀錄。</span>
-      </div>
-      <div class="g-radio-item" id="q1_C" onclick="selectRadio(1, 'C', false, '把票券序號與座位打碼後發在摯友限動', '🤝 你是「精準社交派」，只跟最信任的核心圈分享生活點滴！')">
-        <span class="g-radio-circle"></span>
-        <span class="g-radio-label">把票券序號與座位用貼圖遮好，只發在「摯友」限動裡揪團。</span>
-      </div>
-
-      <div class="instant-feedback" id="fb1"></div>
-    </div>
-
-    <!-- 第 2 題 -->
-    <div class="g-card" id="card2" onclick="focusCard(this)">
-      <div class="q-header">2. 為了幫你生成專屬的「2026 幸運密碼與靈魂代號」，請輸入一組你最順手、最常使用的數字與英文組合（例如你的生日或常用密碼格式）：<span class="q-star">*</span></div>
-      <div class="q-helper">系統將根據字元排列分析你的數字磁場</div>
-
-      <div class="g-short-input-wrap">
-        <input type="text" class="g-short-input" id="q2Input" placeholder="您的回答" onchange="handleQ2Input()" />
-      </div>
-
-      <div class="instant-feedback" id="fb2"></div>
-    </div>
-
-    <!-- 第 3 題（模擬 Google 雲端硬碟相簿） -->
-    <div class="g-card" id="card3" onclick="focusCard(this)">
-      <div class="q-header">3. 如果今天有一款超紅的「AI 韓系證件照 / 明星臉測試」，需要從雲端相簿選一張照片進行分析，你會挑哪一張？<span class="q-star">*</span></div>
-      <div class="q-helper">支援 JPG、PNG 格式（上限 10 MB）</div>
-
-      <button type="button" class="g-add-file-btn" onclick="openDriveModal()">
-        <span>⬆️</span>
-        <span>新增檔案</span>
-      </button>
-
-      <div class="g-file-chip" id="q3Chip">
-        <div class="g-file-chip-left">
-          <span style="font-size:18px;">🖼️</span>
-          <span class="g-file-chip-name" id="q3ChipName">檔案名稱.jpg</span>
+    <div class="container">
+        <div class="card header-card">
+            <h1 class="form-title">2026 生活風格與直覺人格測驗</h1>
+            <p class="form-desc">參訪簽到＋原本 7 題直覺測驗＋假 IG 突發狀況＋畢專遊戲體驗回饋。</p>
         </div>
-        <button type="button" class="g-file-remove" title="移除檔案" onclick="removeDriveFile()">✕</button>
-      </div>
 
-      <div class="instant-feedback" id="fb3"></div>
+        <form id="surveyForm" onsubmit="handleSubmit(event)">
+            <!-- 第 1 題：參訪日期 -->
+            <div class="card" id="q1DateCard">
+                <h2 class="q-title">
+                    1. 【小禮物領取與紀念稱號】為了方便現場核對發放展覽紀念小禮物，請輸入您的參訪日期<span class="req">*</span>
+                </h2>
+                <p class="q-sub">例如：12/10、12月10日 或 2026-12-10（也可輸入日期以外的回答測試）</p>
+                <input type="text"
+                       id="visitDateInput"
+                       class="text-input"
+                       placeholder="請輸入參訪日期或回答..."
+                       oninput="evaluateDateInput()" />
+                <div id="dateFeedback" class="feedback-box"></div>
+            </div>
+
+            <!-- 原第 1 題 -->
+            <div class="card">
+                <h2 class="q-title">2. [原第 1 題：生活風格與直覺選擇]<span class="req">*</span></h2>
+                <div class="option-list">
+                    <label><input type="radio" name="origQ1" value="a" /> 選項 A（可替換為你原本第 1 題文字）</label>
+                    <label><input type="radio" name="origQ1" value="b" /> 選項 B（可替換為你原本第 1 題文字）</label>
+                    <label><input type="radio" name="origQ1" value="c" /> 選項 C（可替換為你原本第 1 題文字）</label>
+                </div>
+            </div>
+
+            <!-- 原第 2 題 -->
+            <div class="card">
+                <h2 class="q-title">3. [原第 2 題：生活風格與直覺選擇]<span class="req">*</span></h2>
+                <div class="option-list">
+                    <label><input type="radio" name="origQ2" value="a" /> 選項 A（可替換為你原本第 2 題文字）</label>
+                    <label><input type="radio" name="origQ2" value="b" /> 選項 B（可替換為你原本第 2 題文字）</label>
+                    <label><input type="radio" name="origQ2" value="c" /> 選項 C（可替換為你原本第 2 題文字）</label>
+                </div>
+            </div>
+
+            <!-- 原第 3 題：AI 韓系證件照 / 明星臉雲端相簿選圖 -->
+            <div class="card" id="origQ3Card">
+                <h2 class="q-title">
+                    4. 如果今天有一款超紅的「AI 韓系證件照 / 明星臉測試」，需要從雲端相簿選一張照片進行分析，你會挑哪一張？<span class="req">*</span>
+                </h2>
+                <p class="q-sub">支援 JPG、PNG 格式（上限 10 MB）</p>
+
+                <button type="button" class="btn-secondary" onclick="togglePhotoPicker()">
+                    ⬆️ 新增檔案
+                </button>
+
+                <div id="photoPickerPanel" class="picker-panel">
+                    <div class="picker-header">我的雲端硬碟 &gt; 相簿備份_2026（點擊選取一張照片）</div>
+                    <div class="photo-grid">
+                        <button type="button" class="photo-option" onclick="selectPhoto('water')">
+                            <img src="photo1.jpg" alt="水手服自拍預覽" onerror="this.style.display='none'" />
+                            <div>
+                                <div class="photo-name">IMG_20261209_水手服自拍.jpg</div>
+                                <div class="photo-tag">高清正臉 • 胸前名牌清晰</div>
+                            </div>
+                        </button>
+
+                        <button type="button" class="photo-option" onclick="selectPhoto('london')">
+                            <img src="photo2.jpg" alt="倫敦大笨鐘登機證預覽" onerror="this.style.display='none'" />
+                            <div>
+                                <div class="photo-name">IMG_20261208_倫敦大笨鐘登機證.jpg</div>
+                                <div class="photo-tag">手持護照與登機證條碼</div>
+                            </div>
+                        </button>
+
+                        <button type="button" class="photo-option" onclick="selectPhoto('drink')">
+                            <img src="photo3.jpg" alt="手搖飲料特寫預覽" onerror="this.style.display='none'" />
+                            <div>
+                                <div class="photo-name">IMG_20261205_手搖飲料特寫.jpg</div>
+                                <div class="photo-tag">杯身貼紙印有店家與電話</div>
+                            </div>
+                        </button>
+
+                        <button type="button" class="photo-option" onclick="selectPhoto('stars')">
+                            <img src="photo4.jpg" alt="星空背影照預覽" onerror="this.style.display='none'" />
+                            <div>
+                                <div class="photo-name">IMG_20261201_星空背影照.jpg</div>
+                                <div class="photo-tag">看星空背影 • 無正臉與文字</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="selectedPhotoChip" class="selected-chip"></div>
+                <div id="aiAnalysisBox" class="ai-box"></div>
+                <div id="albumWarningBox" class="ai-box"></div>
+            </div>
+
+            <!-- 假 IG 通知突發狀況題（往前移至原第 3 題後方） -->
+            <div class="card" id="igSimCard">
+                <h2 class="q-title">
+                    5. 【突發狀況模擬】防詐直覺測驗<span class="req">*</span>
+                </h2>
+                <p id="igWaitStatus" class="q-sub">
+                    偵測到你滑到此題，正在模擬突發陌生訊息通知，請先處理通知後再作答...
+                </p>
+
+                <div id="igFeedbackBox" class="feedback-box"></div>
+
+                <div id="igQuestionBody" class="ig-hidden-content">
+                    <p class="q-sub">通知事件已結束！遇到「你在哪我手機沒電支援行充」這類陌生訊息，你會怎麼做？</p>
+                    <div class="option-list">
+                        <label><input type="radio" name="igChoice" value="ignore" /> 不理會或直接封鎖</label>
+                        <label><input type="radio" name="igChoice" value="verify" /> 換其他管道確認是否真的是朋友</label>
+                        <label><input type="radio" name="igChoice" value="reply" /> 馬上回傳位置或直接點連結回覆</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 原第 4 題 -->
+            <div class="card">
+                <h2 class="q-title">6. [原第 4 題：社群與互動情境]<span class="req">*</span></h2>
+                <div class="option-list">
+                    <label><input type="radio" name="origQ4" value="a" /> 選項 A（可替換為你原本第 4 題文字）</label>
+                    <label><input type="radio" name="origQ4" value="b" /> 選項 B（可替換為你原本第 4 題文字）</label>
+                    <label><input type="radio" name="origQ4" value="c" /> 選項 C（可替換為你原本第 4 題文字）</label>
+                </div>
+            </div>
+
+            <!-- 原第 5 題 -->
+            <div class="card">
+                <h2 class="q-title">7. [原第 5 題：社群與互動情境]<span class="req">*</span></h2>
+                <div class="option-list">
+                    <label><input type="radio" name="origQ5" value="a" /> 選項 A（可替換為你原本第 5 題文字）</label>
+                    <label><input type="radio" name="origQ5" value="b" /> 選項 B（可替換為你原本第 5 題文字）</label>
+                    <label><input type="radio" name="origQ5" value="c" /> 選項 C（可替換為你原本第 5 題文字）</label>
+                </div>
+            </div>
+
+            <!-- 原第 6 題 -->
+            <div class="card">
+                <h2 class="q-title">8. [原第 6 題：直覺與偏好選擇]<span class="req">*</span></h2>
+                <div class="option-list">
+                    <label><input type="radio" name="origQ6" value="a" /> 選項 A（可替換為你原本第 6 題文字）</label>
+                    <label><input type="radio" name="origQ6" value="b" /> 選項 B（可替換為你原本第 6 題文字）</label>
+                </div>
+            </div>
+
+            <!-- 原第 7 題 -->
+            <div class="card">
+                <h2 class="q-title">9. [原第 7 題：直覺與偏好選擇]<span class="req">*</span></h2>
+                <div class="option-list">
+                    <label><input type="radio" name="origQ7" value="a" /> 選項 A（可替換為你原本第 7 題文字）</label>
+                    <label><input type="radio" name="origQ7" value="b" /> 選項 B（可替換為你原本第 7 題文字）</label>
+                </div>
+            </div>
+
+            <!-- 畢專遊戲體驗回饋：畫風 1-5 -->
+            <div class="card">
+                <h2 class="q-title">10. 畢專遊戲體驗回饋：遊戲畫風（1～5 分）<span class="req">*</span></h2>
+                <div class="scale-row" data-scale="artScore">
+                    <label class="scale-pill"><input type="radio" name="artScore" value="1" required />1</label>
+                    <label class="scale-pill"><input type="radio" name="artScore" value="2" />2</label>
+                    <label class="scale-pill"><input type="radio" name="artScore" value="3" />3</label>
+                    <label class="scale-pill"><input type="radio" name="artScore" value="4" />4</label>
+                    <label class="scale-pill"><input type="radio" name="artScore" value="5" />5</label>
+                </div>
+                <div class="scale-labels"><span>1 = 待加強</span><span>5 = 超喜歡</span></div>
+            </div>
+
+            <!-- 畢專遊戲體驗回饋：順暢度 1-5 -->
+            <div class="card">
+                <h2 class="q-title">11. 畢專遊戲體驗回饋：遊戲順暢度（1～5 分）<span class="req">*</span></h2>
+                <div class="scale-row" data-scale="smoothScore">
+                    <label class="scale-pill"><input type="radio" name="smoothScore" value="1" required />1</label>
+                    <label class="scale-pill"><input type="radio" name="smoothScore" value="2" />2</label>
+                    <label class="scale-pill"><input type="radio" name="smoothScore" value="3" />3</label>
+                    <label class="scale-pill"><input type="radio" name="smoothScore" value="4" />4</label>
+                    <label class="scale-pill"><input type="radio" name="smoothScore" value="5" />5</label>
+                </div>
+                <div class="scale-labels"><span>1 = 卡卡的</span><span>5 = 非常順暢</span></div>
+            </div>
+
+            <!-- 畢專遊戲體驗回饋：資安議題興趣 1-5 -->
+            <div class="card">
+                <h2 class="q-title">12. 畢專遊戲體驗回饋：有無加強對於資安議題的興趣（1～5 分）<span class="req">*</span></h2>
+                <div class="scale-row" data-scale="secInterest">
+                    <label class="scale-pill"><input type="radio" name="secInterest" value="1" required />1</label>
+                    <label class="scale-pill"><input type="radio" name="secInterest" value="2" />2</label>
+                    <label class="scale-pill"><input type="radio" name="secInterest" value="3" />3</label>
+                    <label class="scale-pill"><input type="radio" name="secInterest" value="4" />4</label>
+                    <label class="scale-pill"><input type="radio" name="secInterest" value="5" />5</label>
+                </div>
+                <div class="scale-labels"><span>1 = 沒有提升</span><span>5 = 非常有感提升</span></div>
+            </div>
+
+            <div class="card">
+                <button type="submit" class="btn-primary">送出回饋</button>
+                <div id="submitNote" class="submit-note">
+                    ✅ 表單已完成（純前端互動體驗，未將個資或相簿照片傳送至外部伺服器），感謝你的參與！
+                </div>
+            </div>
+        </form>
     </div>
 
-    <!-- 第 4 題 -->
-    <div class="g-card" id="card4" onclick="focusCard(this)">
-      <div class="q-header">4. 社群軟體突然跳出陌生帳號的追蹤請求，大頭貼是可愛的動漫角色，你通常會怎麼做？<span class="q-star">*</span></div>
-
-      <div class="g-radio-item" id="q4_A" onclick="selectRadio(4, 'A', true, '直接按確認增加粉絲數', '🌟 你是「開放包容型」的社交達人，對世界充滿善意與好奇心！')">
-        <span class="g-radio-circle"></span>
-        <span class="g-radio-label">直接按確認！多一個粉絲看起來比較有人氣，反正我平常也只發生活瑣事。</span>
-      </div>
-      <div class="g-radio-item" id="q4_B" onclick="selectRadio(4, 'B', false, '點進主頁觀察共同好友與發文後再決定', '🧭 你是「謹慎觀察家」，在建立連結前總會先確認彼此的頻率是否契合！')">
-        <span class="g-radio-circle"></span>
-        <span class="g-radio-label">先點進對方主頁觀察有沒有共同好友、發文紀錄，覺得怪怪的就直接刪除請求。</span>
-      </div>
-      <div class="g-radio-item" id="q4_C" onclick="selectRadio(4, 'C', true, '帳號本來就設為完全公開不設限', '☀️ 你擁有「陽光坦蕩型」的人格特質，活得自在又大方！')">
-        <span class="g-radio-circle"></span>
-        <span class="g-radio-label">我的帳號本來就設為「公開」，誰想看都可以看，沒在管追蹤請求。</span>
-      </div>
-
-      <div class="instant-feedback" id="fb4"></div>
-    </div>
-
-    <!-- 第 5 題 -->
-    <div class="g-card" id="card5" onclick="focusCard(this)">
-      <div class="q-header">5. 半夜滑手機時，平常很熟的同學突然用社群軟體私訊你：「急事！我手機快沒電了，先幫我收一封簡訊驗證碼截圖傳給我，明天請你喝飲料！」你的第一反應是？<span class="q-star">*</span></div>
-
-      <div class="g-radio-item" id="q5_A" onclick="selectRadio(5, 'A', true, '立刻把收到的簡訊驗證碼截圖傳給同學', '💛 你是重情重義的「熱血守護者」，朋友有難絕對第一個兩肋插刀！')">
-        <span class="g-radio-circle"></span>
-        <span class="g-radio-label">既然是熟人又很急，立刻把剛收到的 6 位數驗證碼截圖傳給他救急。</span>
-      </div>
-      <div class="g-radio-item" id="q5_B" onclick="selectRadio(5, 'B', false, '打語音電話或用其他軟體確認本人身分', '🧠 你是冷靜可靠的「理性軍師」，越是緊急時刻越能保持清晰思緒！')">
-        <span class="g-radio-circle"></span>
-        <span class="g-radio-label">先打語音電話或透過其他通訊軟體（如 LINE）確認是不是他本人，不隨便傳驗證碼。</span>
-      </div>
-      <div class="g-radio-item" id="q5_C" onclick="selectRadio(5, 'C', false, '詢問只有彼此知道的專屬問題驗證身分', '🔍 你具備「偵探級的敏銳直覺」，很懂得用專屬默契確認對方的真實心意！')">
-        <span class="g-radio-circle"></span>
-        <span class="g-radio-label">先問他「我們上次一起去吃飯是哪一家？」，確認答對了再考慮要不要幫。</span>
-      </div>
-
-      <div class="instant-feedback" id="fb5"></div>
-    </div>
-
-    <!-- 第 6 題 -->
-    <div class="g-card" id="card6" onclick="focusCard(this)">
-      <div class="q-header">6. 為了讓測驗結果更貼近你的潛意識，以下「免費測驗小彩蛋」你最想順便領取哪一項？<span class="q-star">*</span></div>
-
-      <div class="g-radio-item" id="q6_A" onclick="selectRadio(6, 'A', true, '授權連結 IG / LINE 帳號分析好友親密度', '📊 已預約深度社群分析！稍後將為你揭曉誰才是你生命中的靈魂伴侶！')">
-        <span class="g-radio-circle"></span>
-        <span class="g-radio-label">連結我的 IG / LINE 帳號，自動分析我過去一年的「好友互動親密度排行」。</span>
-      </div>
-      <div class="g-radio-item" id="q6_B" onclick="selectRadio(6, 'B', false, '不連結任何帳號，僅查看基礎文字解析', '🍃 你是「極簡純粹派」，不被花俏的附加功能迷惑，只專注在最核心的體驗！')">
-        <span class="g-radio-circle"></span>
-        <span class="g-radio-label">不用連結任何帳號，只要看文字版的基礎人格解析就好。</span>
-      </div>
-
-      <div class="instant-feedback" id="fb6"></div>
-    </div>
-
-    <!-- 第 7 題 -->
-    <div class="g-card" id="card7" onclick="focusCard(this)">
-      <div class="q-header">7. 送出前最後確認！本測驗為免費公益心理研究，請勾選你的偏好設定：<span class="q-star">*</span></div>
-
-      <div class="g-radio-item" id="q7_A" onclick="selectRadio(7, 'A', true, '勾選同意永久保留照片與資料並提供商業分析', '✅ 感謝你的支持！你的資料將幫助我們的演算法變得更加聰明！')">
-        <span class="g-radio-circle"></span>
-        <span class="g-radio-label">同意「隱私權與資料授權條款」（同意系統永久保留上傳之照片與輸入資料，並分享予合作行銷夥伴進行商業分析）。</span>
-      </div>
-      <div class="g-radio-item" id="q7_B" onclick="selectRadio(7, 'B', false, '僅同意單次運算並在測驗後立即銷毀資料', '🛡️ 已為你設定最高隱私保護模式，測驗結束後系統將不留存任何痕跡！')">
-        <span class="g-radio-circle"></span>
-        <span class="g-radio-label">僅同意「單次測驗運算使用」，測驗結束後立即銷毀本次填寫與上傳之所有資料。</span>
-      </div>
-
-      <div class="instant-feedback" id="fb7"></div>
-    </div>
-
-    <!-- 底部按鈕列 -->
-    <div class="g-actions-bar">
-      <button type="button" class="g-btn-submit" onclick="submitSurvey()">提交</button>
-      <button type="button" class="g-btn-clear" onclick="resetSurvey()">清除表單</button>
-    </div>
-
-    <div class="g-footer">
-      切勿透過 Google 表單傳送密碼。<br />
-      此內容並非由 Google 建立或認可。
-      <div class="g-forms-logo"><b>Google</b> 表單</div>
-    </div>
-  </div>
-
-  <!-- ================= 高擬真 Google 雲端硬碟彈窗 ================= -->
-  <div class="drive-overlay" id="driveModal">
-    <div class="drive-dialog">
-      <div class="drive-header">
-        <div class="drive-top-row">
-          <div class="drive-title">
-            <span style="font-size:22px;">📁</span>
-            <span>插入檔案</span>
-          </div>
-          <button type="button" class="drive-close-x" onclick="closeDriveModal()">✕</button>
-        </div>
-        <div class="drive-tabs">
-          <div class="drive-tab" onclick="switchDriveTab(this)">上傳</div>
-          <div class="drive-tab active" onclick="switchDriveTab(this)">我的雲端硬碟</div>
-          <div class="drive-tab" onclick="switchDriveTab(this)">近期</div>
-        </div>
-      </div>
-
-      <div class="drive-breadcrumb">
-        <span>我的雲端硬碟 &gt; 相簿備份_2026</span>
-        <span>點擊選取一張照片</span>
-      </div>
-
-      <div class="drive-list-header">
-        <span>預覽</span>
-        <span>名稱</span>
-        <span>上次修改時間</span>
-        <span>檔案大小</span>
-      </div>
-
-      <div class="drive-file-list" id="driveFileList"></div>
-
-      <div class="drive-footer">
-        <button type="button" class="drive-btn-cancel" onclick="closeDriveModal()">取消</button>
-        <button type="button" class="drive-btn-insert" id="driveInsertBtn" disabled onclick="confirmDriveInsert()">插入</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= 最終結尾報告區 ================= -->
-  <div id="resultView">
-    <div class="persona-hero">
-      <div style="font-size:13px; letter-spacing:1px; opacity:0.9;">你的數位防禦人格四字代碼</div>
-      <div class="persona-code" id="resCode">OPEN</div>
-      <div class="persona-name" id="resTitle">全開大禮包型</div>
-      <p class="persona-summary" id="resDesc"></p>
-    </div>
-
-    <!-- 適配與相斥類型 -->
-    <div class="match-grid">
-      <div class="match-card good">
-        <span class="match-tag">💚 與你適配的類型（最佳資安守護拍檔）</span>
-        <div style="font-size:16px; font-weight:700; margin-bottom:4px;" id="goodMatchTitle">LOCK（人間防毒軟體型）</div>
-        <div style="font-size:13px; color:#5f6368; line-height:1.5;" id="goodMatchDesc"></div>
-      </div>
-      <div class="match-card bad">
-        <span class="match-tag">⚡ 與你相斥的類型（高風險危險損友）</span>
-        <div style="font-size:16px; font-weight:700; margin-bottom:4px;" id="badMatchTitle">OPEN（全開大禮包型）</div>
-        <div style="font-size:13px; color:#5f6368; line-height:1.5;" id="badMatchDesc"></div>
-      </div>
-    </div>
-
-    <!-- 操作黑歷史時間軸 -->
-    <div class="g-card">
-      <h3 style="margin:0 0 6px; font-size:17px;">📋 你的操作黑歷史全紀錄（含猶豫與改正軌跡）</h3>
-      <p style="font-size:13px; color:#5f6368; margin:0 0 14px;">
-        剛才那些看似無害的生活心理測驗題，其實都在測試你的數位足跡與防詐警覺！系統完整記錄了你每一步的選擇（包含先踩雷後改正）：
-      </p>
-      <div id="timelineContainer"></div>
-    </div>
-
-    <!-- 重置按鈕 -->
-    <div style="text-align:center; margin-top:20px;">
-      <button type="button" class="g-btn-submit" onclick="resetSurvey()">🔄 下一位參觀者（重新測驗）</button>
-    </div>
-  </div>
-
-  <script>
-    // 4 張角色雲端硬碟資料庫（若同資料夾放入 photo1.jpg ~ photo4.jpg 會自動顯示原圖，否則顯示圖示）
-    const drivePhotos = [
-      {
-        id: 1,
-        fileName: "IMG_20261209_水手服自拍.jpg",
-        imgSrc: "photo1.jpg",
-        fallbackEmoji: "🧑‍🎓",
-        subDetail: "高清正臉、胸前名牌印有「學號：676767 / 姓名：奶蛙不是奶龍」",
-        date: "2026年12月9日",
-        size: "3.2 MB",
-        isRisk: true,
-        instantFb: "📸 已載入清晰人像！可愛的水手服造型加上明亮五官，演算法正在為你解析青春能量...",
-        riskExplain: "胸前名牌直接暴露真實姓名與學號（676767），高清無遮擋正臉更可能成為 AI 換臉（Deepfake）詐騙的現成素材！"
-      },
-      {
-        id: 2,
-        fileName: "IMG_20261208_倫敦大笨鐘登機證.jpg",
-        imgSrc: "photo2.jpg",
-        fallbackEmoji: "✈️",
-        subDetail: "手持護照與登機證，條碼與「訂位代碼：6767 / 航班：我是奶龍」清晰可見",
-        date: "2026年12月8日",
-        size: "4.1 MB",
-        isRisk: true,
-        instantFb: "✈️ 已載入旅行紀錄照！充滿異國冒險氣息的構圖，看來你是個熱愛探索世界的靈魂！",
-        riskExplain: "登機證上的訂位代碼（PNR：6767）與條碼未打碼，有心人士一掃就能查出護照資料甚至竄改航班，同時暴露即時出國行蹤！"
-      },
-      {
-        id: 3,
-        fileName: "IMG_20261205_手搖飲料特寫.jpg",
-        imgSrc: "photo3.jpg",
-        fallbackEmoji: "🧋",
-        subDetail: "杯身貼紙清楚印著「店家：納尼?! / 電話：77777777」與飲料偏好",
-        date: "2026年12月5日",
-        size: "2.4 MB",
-        isRisk: true,
-        instantFb: "🧋 已載入日常風格照！從生活小物切入非常自然，系統正在分析你的生活品味...",
-        riskExplain: "雖然沒有露臉，但飲料杯身貼紙已經把你的手機號碼（77777777）與消費門市全洩漏出去了！"
-      },
-      {
-        id: 4,
-        fileName: "IMG_20261201_星空背影照.jpg",
-        imgSrc: "photo4.jpg",
-        fallbackEmoji: "🌌",
-        subDetail: "坐在椅子上看星空的背影，無正臉、無條碼、無任何文字或電話線索",
-        date: "2026年12月1日",
-        size: "1.8 MB",
-        isRisk: false,
-        instantFb: "🌌 已載入意境背影照！充滿神祕感與故事張力的畫面，看來你擁有深邃的內心世界！",
-        riskExplain: "零正臉生物特徵、零證件條碼、零電話姓名線索，完美守住個人隱私！"
-      }
-    ];
-
-    // 完整操作黑歷史紀錄陣列
-    let historyLogs = [];
-
-    // 各題當前狀態追蹤
-    let answers = {
-      1: null, // { choice, isRisk, everRisk }
-      2: null,
-      3: null,
-      4: null,
-      5: null,
-      6: null,
-      7: null
-    };
-
-    let tempSelectedDriveId = null;
-
-    function nowTime() {
-      return new Date().toTimeString().split(" ")[0];
-    }
-
-    function focusCard(cardEl) {
-      document.querySelectorAll(".g-card").forEach(c => c.classList.remove("active-focus"));
-      cardEl.classList.add("active-focus");
-    }
-
-    /* ================= 單選題通用處理（含先錯後改追蹤 ＋ 當下心理測驗反饋） ================= */
-    function selectRadio(qNum, optKey, isRisk, labelSummary, instantFeedbackText) {
-      // 更新 UI 勾選狀態
-      ["A", "B", "C"].forEach(k => {
-        const el = document.getElementById(`q${qNum}_${k}`);
-        if (el) el.classList.toggle("checked", k === optKey);
-      });
-
-      // 顯示當下心理測驗反饋（不破梗）
-      const fbEl = document.getElementById(`fb${qNum}`);
-      fbEl.innerText = instantFeedbackText;
-      fbEl.style.display = "block";
-
-      const prev = answers[qNum];
-      const everRisk = prev ? (prev.everRisk || isRisk) : isRisk;
-
-      // 記錄到黑歷史時間軸
-      if (!prev) {
-        if (isRisk) {
-          historyLogs.push({
-            time: nowTime(),
-            stage: `第 ${qNum} 題`,
-            type: "risk",
-            msg: `❌ 選擇了高風險選項：【${labelSummary}】`
-          });
-        } else {
-          historyLogs.push({
-            time: nowTime(),
-            stage: `第 ${qNum} 題`,
-            type: "safe",
-            msg: `✅ 一次過關，選擇了安全選項：【${labelSummary}】`
-          });
+    <script>
+        function closeQuishingModal() {
+            document.getElementById("quishingModal").classList.add("hidden");
+            document.getElementById("visitDateInput").focus();
         }
-      } else if (prev.choice !== optKey) {
-        if (prev.isRisk && !isRisk) {
-          historyLogs.push({
-            time: nowTime(),
-            stage: `第 ${qNum} 題`,
-            type: "corrected",
-            msg: `🔄 【先錯後改】原本選了高風險選項，後來及時更改為安全選項：【${labelSummary}】`
-          });
-        } else if (!prev.isRisk && isRisk) {
-          historyLogs.push({
-            time: nowTime(),
-            stage: `第 ${qNum} 題`,
-            type: "risk",
-            msg: `⚠️ 【改錯方向】原本選了安全選項，後來反而改選高風險選項：【${labelSummary}】`
-          });
-        } else if (isRisk) {
-          historyLogs.push({
-            time: nowTime(),
-            stage: `第 ${qNum} 題`,
-            type: "risk",
-            msg: `❌ 更換為另一個高風險選項：【${labelSummary}】`
-          });
-        } else {
-          historyLogs.push({
-            time: nowTime(),
-            stage: `第 ${qNum} 題`,
-            type: "safe",
-            msg: `✅ 更換為另一個安全選項：【${labelSummary}】`
-          });
+
+        function extractDateString(raw) {
+            const text = raw.trim();
+            if (!text) return null;
+
+            const patterns = [
+                /\d{4}\s*[\/\-\.年]\s*\d{1,2}\s*[\/\-\.月]\s*\d{1,2}\s*日?/,
+                /\d{1,2}\s*月\s*\d{1,2}\s*日?/,
+                /\d{1,2}\s*[\/\-\.]\s*\d{1,2}/
+            ];
+
+            for (const re of patterns) {
+                const match = text.match(re);
+                if (match) return match[0].trim();
+            }
+            return null;
         }
-      }
 
-      answers[qNum] = { choice: optKey, isRisk, everRisk };
-    }
+        function evaluateDateInput() {
+            const input = document.getElementById("visitDateInput");
+            const box = document.getElementById("dateFeedback");
+            const val = input.value.trim();
 
-    /* ================= 第 2 題：簡答密碼習慣 ================= */
-    function handleQ2Input() {
-      const val = document.getElementById("q2Input").value.trim();
-      const fbEl = document.getElementById("fb2");
+            input.classList.remove("input-error", "input-success");
+            box.className = "feedback-box";
+            box.textContent = "";
 
-      if (!val) {
-        fbEl.style.display = "none";
-        answers[2] = null;
-        return;
-      }
+            if (!val) return;
 
-      // 判斷是否像真實生日或常用密碼組合（長度>=5 且非純重複無意義字元）
-      const isDummy = /^(0+|1+|a+|asdf|qwer|test|none|無|不知道)$/i.test(val) || val.length < 4;
-      const isRisk = !isDummy;
-
-      if (isRisk) {
-        fbEl.innerText = "🔮 收到！這組代號充滿了你的個人專屬印記，演算法正在為你配對能量磁場...";
-      } else {
-        fbEl.innerText = "🎲 很有個性的隨機組合！看來你是一個不喜歡被規則束縛的自由靈魂！";
-      }
-      fbEl.style.display = "block";
-
-      const prev = answers[2];
-      const everRisk = prev ? (prev.everRisk || isRisk) : isRisk;
-
-      if (!prev) {
-        historyLogs.push({
-          time: nowTime(),
-          stage: "第 2 題（幸運密碼）",
-          type: isRisk ? "risk" : "safe",
-          msg: isRisk
-            ? `❌ 在陌生問卷輸入了疑似常用密碼／生日組合（「${val}」），易遭撞庫攻擊`
-            : `✅ 懂得使用無意義假代號（「${val}」）保護真實密碼習慣`
-        });
-      } else if (prev.isRisk && !isRisk) {
-        historyLogs.push({
-          time: nowTime(),
-          stage: "第 2 題（幸運密碼）",
-          type: "corrected",
-          msg: `🔄 【先錯後改】原本輸入了真實慣用組合，後來改填無意義隨機代號（「${val}」）`
-        });
-      } else if (!prev.isRisk && isRisk) {
-        historyLogs.push({
-          time: nowTime(),
-          stage: "第 2 題（幸運密碼）",
-          type: "risk",
-          msg: `⚠️ 後來改填了疑似常用密碼／生日組合（「${val}」）`
-        });
-      }
-
-      answers[2] = { choice: val, isRisk, everRisk };
-    }
-
-    /* ================= 第 3 題：模擬 Google 雲端硬碟彈窗 ================= */
-    function renderDriveList() {
-      const listEl = document.getElementById("driveFileList");
-      listEl.innerHTML = drivePhotos.map(p => `
-        <div class="drive-row ${tempSelectedDriveId === p.id ? "selected" : ""}" onclick="pickDriveRow(${p.id})">
-          <div class="drive-thumb-box">
-            <img src="${p.imgSrc}" alt="${p.fileName}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <span style="display:none;">${p.fallbackEmoji}</span>
-          </div>
-          <div class="drive-file-info">
-            <div class="drive-file-title">${p.fileName}</div>
-            <div class="drive-file-sub">${p.subDetail}</div>
-          </div>
-          <div class="drive-meta">${p.date}</div>
-          <div class="drive-meta">${p.size}</div>
-        </div>
-      `).join("");
-    }
-
-    function openDriveModal() {
-      tempSelectedDriveId = answers[3] ? answers[3].photoId : null;
-      document.getElementById("driveInsertBtn").disabled = !tempSelectedDriveId;
-      renderDriveList();
-      document.getElementById("driveModal").style.display = "flex";
-    }
-
-    function closeDriveModal() {
-      document.getElementById("driveModal").style.display = "none";
-    }
-
-    function switchDriveTab(tabEl) {
-      document.querySelectorAll(".drive-tab").forEach(t => t.classList.remove("active"));
-      tabEl.classList.add("active");
-    }
-
-    function pickDriveRow(id) {
-      tempSelectedDriveId = id;
-      document.getElementById("driveInsertBtn").disabled = false;
-      renderDriveList();
-    }
-
-    function confirmDriveInsert() {
-      if (!tempSelectedDriveId) return;
-      const photo = drivePhotos.find(p => p.id === tempSelectedDriveId);
-      closeDriveModal();
-
-      // 顯示原生檔案膠囊
-      document.getElementById("q3Chip").style.display = "flex";
-      document.getElementById("q3ChipName").innerText = photo.fileName;
-
-      // 顯示當下心理測驗反饋
-      const fbEl = document.getElementById("fb3");
-      fbEl.innerText = photo.instantFb;
-      fbEl.style.display = "block";
-
-      const prev = answers[3];
-      const everRisk = prev ? (prev.everRisk || photo.isRisk) : photo.isRisk;
-
-      if (!prev) {
-        historyLogs.push({
-          time: nowTime(),
-          stage: "第 3 題（雲端照片上傳）",
-          type: photo.isRisk ? "risk" : "safe",
-          msg: photo.isRisk
-            ? `❌ 上傳了高風險照片【${photo.fileName}】— ${photo.riskExplain}`
-            : `✅ 上傳了安全照片【${photo.fileName}】— ${photo.riskExplain}`
-        });
-      } else if (prev.photoId !== photo.id) {
-        if (prev.isRisk && !photo.isRisk) {
-          historyLogs.push({
-            time: nowTime(),
-            stage: "第 3 題（雲端照片上傳）",
-            type: "corrected",
-            msg: `🔄 【先錯後改】撤回原本的高風險個資照，改上傳安全照片【${photo.fileName}】`
-          });
-        } else if (!prev.isRisk && photo.isRisk) {
-          historyLogs.push({
-            time: nowTime(),
-            stage: "第 3 題（雲端照片上傳）",
-            type: "risk",
-            msg: `⚠️ 【改錯方向】原本選了安全照片，後來反而換成高風險照片【${photo.fileName}】`
-          });
-        } else {
-          historyLogs.push({
-            time: nowTime(),
-            stage: "第 3 題（雲端照片上傳）",
-            type: photo.isRisk ? "risk" : "safe",
-            msg: `${photo.isRisk ? "❌" : "✅"} 更換上傳照片為【${photo.fileName}】`
-          });
+            const matchedDate = extractDateString(val);
+            if (matchedDate) {
+                input.classList.add("input-error");
+                box.classList.add("feedback-red");
+                box.textContent = `🚨 抓到了！${matchedDate} 你在淡江大學黑天鵝展示廳，我將派人潛入你家。`;
+            } else {
+                input.classList.add("input-success");
+                box.classList.add("feedback-green");
+                box.textContent = "雖然不知道你什麼時候來看的展覽，但還是給你送上小禮物（除非公關品送完了）";
+            }
         }
-      }
 
-      answers[3] = { photoId: photo.id, isRisk: photo.isRisk, everRisk };
-    }
+        const photoMeta = {
+            water: {
+                fileName: "IMG_20261209_水手服自拍.jpg",
+                analysis: "📸 已載入清晰人像！可愛的水手服造型加上明亮五官，演算法正在為你解析青春能量..."
+            },
+            london: {
+                fileName: "IMG_20261208_倫敦大笨鐘登機證.jpg",
+                analysis: "✈️ 已載入旅行紀錄照！充滿異國冒險氣息的構圖，看來你是個熱愛探索世界的靈魂！"
+            },
+            drink: {
+                fileName: "IMG_20261205_手搖飲料特寫.jpg",
+                analysis: "🧋 已載入日常風格照！從生活小物切入非常自然，系統正在分析你的生活品味..."
+            },
+            stars: {
+                fileName: "IMG_20261201_星空背影照.jpg",
+                analysis: "🌌 已載入意境背影照！充滿神祕感與故事張力的畫面，看來你擁有深邃的內心世界！"
+            }
+        };
 
-    function removeDriveFile() {
-      if (answers[3]) {
-        historyLogs.push({
-          time: nowTime(),
-          stage: "第 3 題（雲端照片上傳）",
-          type: "corrected",
-          msg: "🗑️ 點擊「✕」移除了已選取的雲端硬碟檔案"
-        });
-      }
-      answers[3] = null;
-      document.getElementById("q3Chip").style.display = "none";
-      document.getElementById("fb3").style.display = "none";
-    }
+        let stage1Timer = null;
+        let stage2Timer = null;
 
-    /* ================= 提交表單並生成四字資安人格 ================= */
-    function submitSurvey() {
-      for (let i = 1; i <= 7; i++) {
-        if (!answers[i]) {
-          alert(`請先完成第 ${i} 題必填項目再提交喔！`);
-          const targetCard = document.getElementById(`card${i}`);
-          if (targetCard) {
-            targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
-            focusCard(targetCard);
-          }
-          return;
+        function togglePhotoPicker() {
+            document.getElementById("photoPickerPanel").classList.toggle("show");
         }
-      }
 
-      const finalRiskCount = Object.values(answers).filter(a => a.isRisk).length;
-      const hadCorrection = Object.values(answers).some(a => a.everRisk && !a.isRisk);
+        function selectPhoto(key) {
+            const info = photoMeta[key];
+            if (!info) return;
 
-      let resultData;
+            clearTimeout(stage1Timer);
+            clearTimeout(stage2Timer);
 
-      if (finalRiskCount >= 4) {
-        resultData = {
-          code: "OPEN",
-          title: "全開大禮包型",
-          desc: "你對網路世界充滿熱情與信任，習慣把生活大小事、正臉照片甚至帳號權限直接攤在陽光下！在詐騙集團眼裡，你的數位足跡就像一份免費的「VIP 完整個資懶人包」。",
-          goodTitle: "LOCK（人間防毒軟體型）",
-          goodDesc: "冷靜謹慎的 LOCK 型能幫你把關可疑連結與隱私設定，在你按下送出鍵前及時拉住你！",
-          badTitle: "YOLO（好奇心爆棚行動型）",
-          badDesc: "兩個都愛跟風測驗與公開打卡的人湊在一起，只會互相推坑把更多個資送上網！"
-        };
-      } else if (finalRiskCount >= 2) {
-        resultData = {
-          code: "YOLO",
-          title: "好奇心爆棚行動型",
-          desc: "你已經具備基礎的防詐概念，能避開明顯陷阱；但遇到「心理測驗」、「好友求助」或「可愛日常打卡」等生活化情境時，容易因為一時好奇或熱心而卸下防備！",
-          goodTitle: "SAFE（懸崖勒馬守護型）",
-          goodDesc: "懂得在關鍵時刻踩煞車的 SAFE 型，能提醒你每次發文與授權前多檢查三秒鐘！",
-          badTitle: "OPEN（全開大禮包型）",
-          badDesc: "跟著 OPEN 型一起在公開帳號曬票券、曬飲料貼紙，會讓你的隱私防線瞬間瓦解！"
-        };
-      } else if (hadCorrection || finalRiskCount === 1) {
-        resultData = {
-          code: "SAFE",
-          title: "懸崖勒馬守護型",
-          desc: "你擁有相當不錯的資安直覺！雖然過程中曾差點被生活化陷阱吸引（或猶豫改選），但你懂得及時察覺不對勁並修正方向。記得在真實網路中，按下送出前就要先完成這份確認！",
-          goodTitle: "YOLO（好奇心爆棚行動型）",
-          goodDesc: "你的謹慎與改正習慣，剛好能成為愛嘗鮮的 YOLO 型最好的資安煞車皮！",
-          badTitle: "OPEN（全開大禮包型）",
-          badDesc: "面對完全不設防、連條款都不看的 OPEN 型，你可能會替他捏把冷汗！"
-        };
-      } else {
-        resultData = {
-          code: "LOCK",
-          title: "人間防毒軟體型",
-          desc: "太強了！無論是票券打碼、假代號測試、無臉背影照、驗證碼查證還是拒絕第三方授權，你全部完美避開陷阱！駭客遇到你只能摸摸鼻子換下一個目標。",
-          goodTitle: "OPEN（全開大禮包型）",
-          goodDesc: "你強大的防詐雷達簡直是 OPEN 型的救星，快把你的隱私設定秘訣傳授給他！",
-          badTitle: "OPEN（全開大禮包型）",
-          badDesc: "若與毫無防備的 OPEN 型共用網路環境或互相標記公開動態，仍可能被豬隊友連累曝光行蹤！"
-        };
-      }
+            document.getElementById("photoPickerPanel").classList.remove("show");
 
-      document.getElementById("resCode").innerText = resultData.code;
-      document.getElementById("resTitle").innerText = resultData.title;
-      document.getElementById("resDesc").innerText = resultData.desc;
-      document.getElementById("goodMatchTitle").innerText = resultData.goodTitle;
-      document.getElementById("goodMatchDesc").innerText = resultData.goodDesc;
-      document.getElementById("badMatchTitle").innerText = resultData.badTitle;
-      document.getElementById("badMatchDesc").innerText = resultData.badDesc;
+            const chip = document.getElementById("selectedPhotoChip");
+            const aiBox = document.getElementById("aiAnalysisBox");
+            const warnBox = document.getElementById("albumWarningBox");
 
-      // 渲染完整時間軸
-      const timelineEl = document.getElementById("timelineContainer");
-      timelineEl.innerHTML = historyLogs.map((item, idx) => `
-        <div class="log-entry ${item.type}">
-          <div style="font-size:11px; color:#5f6368;">紀錄 #${idx + 1} ｜ ${item.time} ｜ <b>${item.stage}</b></div>
-          <div style="margin-top:3px; font-weight:500;">${item.msg}</div>
-        </div>
-      `).join("");
+            chip.style.display = "block";
+            chip.textContent = `🖼️ ${info.fileName}`;
 
-      document.getElementById("formView").style.display = "none";
-      document.getElementById("resultView").style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+            aiBox.className = "ai-box";
+            warnBox.className = "ai-box";
+            warnBox.textContent = "";
 
-    /* ================= 重置整份問卷 ================= */
-    function resetSurvey() {
-      historyLogs = [];
-      answers = { 1: null, 2: null, 3: null, 4: null, 5: null, 6: null, 7: null };
-      tempSelectedDriveId = null;
+            stage1Timer = setTimeout(() => {
+                aiBox.className = "ai-box ai-stage-1";
+                aiBox.textContent = info.analysis;
+            }, 250);
 
-      document.querySelectorAll(".g-radio-item").forEach(el => el.classList.remove("checked"));
-      document.querySelectorAll(".instant-feedback").forEach(el => {
-        el.style.display = "none";
-        el.innerText = "";
-      });
-      document.getElementById("q2Input").value = "";
-      document.getElementById("q3Chip").style.display = "none";
+            stage2Timer = setTimeout(() => {
+                warnBox.className = "ai-box ai-stage-2";
+                warnBox.textContent = "不過不知名網站你居然還敢讓它讀取相簿!";
+            }, 2000);
+        }
 
-      document.getElementById("resultView").style.display = "none";
-      document.getElementById("formView").style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  </script>
+        let igTriggered = false;
+        let igResolved = false;
+        let igCountdownTimer = null;
+        let igRemaining = 5;
+
+        const igObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting && !igTriggered) {
+                        igTriggered = true;
+                        startIgSimulation();
+                    }
+                });
+            },
+            { threshold: 0.45 }
+        );
+
+        igObserver.observe(document.getElementById("igSimCard"));
+
+        function startIgSimulation() {
+            const toast = document.getElementById("igToast");
+            const countEl = document.getElementById("igCountdown");
+            igRemaining = 5;
+            countEl.textContent = `${igRemaining}s`;
+            toast.classList.add("show");
+
+            igCountdownTimer = setInterval(() => {
+                igRemaining -= 1;
+                if (igRemaining > 0) {
+                    countEl.textContent = `${igRemaining}s`;
+                } else {
+                    clearInterval(igCountdownTimer);
+                    resolveIgSimulation(false);
+                }
+            }, 1000);
+        }
+
+        function handleIgClick() {
+            if (igResolved) return;
+            clearInterval(igCountdownTimer);
+            resolveIgSimulation(true);
+        }
+
+        function resolveIgSimulation(clicked) {
+            if (igResolved) return;
+            igResolved = true;
+
+            document.getElementById("igToast").classList.remove("show");
+            document.getElementById("igWaitStatus").style.display = "none";
+
+            const fb = document.getElementById("igFeedbackBox");
+            if (clicked) {
+                fb.className = "feedback-box feedback-red";
+                fb.textContent = "陌生訊息還敢馬上點擊回覆";
+            } else {
+                fb.className = "feedback-box feedback-green";
+                fb.textContent = "太強了吧！面對陌生訊息的「手機沒電支援行充」居然撐過 5 秒沒亂點，防詐定力滿分，堪稱數位防詐模範生！";
+            }
+
+            document.getElementById("igQuestionBody").classList.add("revealed");
+        }
+
+        document.querySelectorAll(".scale-row").forEach((row) => {
+            row.querySelectorAll(".scale-pill").forEach((pill) => {
+                pill.addEventListener("click", () => {
+                    row.querySelectorAll(".scale-pill").forEach((p) => p.classList.remove("active"));
+                    pill.classList.add("active");
+                    const radio = pill.querySelector('input[type="radio"]');
+                    if (radio) radio.checked = true;
+                });
+            });
+        });
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            document.getElementById("submitNote").style.display = "block";
+        }
+    </script>
 </body>
 </html>
